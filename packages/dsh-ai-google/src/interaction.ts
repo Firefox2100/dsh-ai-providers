@@ -26,5 +26,7 @@ export function outputBlocks(answer: InteractionAnswer): InteractionContent[] {
 
 export function decoded(value: unknown, what: string): Uint8Array {
   if (typeof value !== 'string' || value === '') throw new AiError('unavailable', `the interaction answered without ${what}`)
-  try { return Buffer.from(value, 'base64') } catch (error) { throw new AiError('unavailable', `the interaction answered with invalid ${what}`, { cause: error }) }
+  const encoded = value.trim()
+  if (encoded === '' || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded) || encoded.length % 4 === 1) throw new AiError('unavailable', `the interaction answered with invalid ${what}`)
+  try { return Buffer.from(encoded, 'base64') } catch (error) { throw new AiError('unavailable', `the interaction answered with invalid ${what}`, { cause: error }) }
 }

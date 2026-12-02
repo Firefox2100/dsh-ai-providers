@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { AiError } from '@dsh-ai-providers/core'
 import { GoogleImageService } from '../src/image.ts'
 import { GoogleTtsService } from '../src/tts.ts'
 import { GoogleSttService } from '../src/stt.ts'
@@ -16,6 +17,24 @@ describe('Google image generation',()=>{
     expect(result.images[0]).toMatchObject({mediaType:'image/png',revisedPrompt:'refined prompt'})
     expect(await result.images[0]!.data.text()).toBe('png')
   })
+  it('rejects invalid requests before contacting Google',async()=>{const fetch=vi.fn();const config={imageModel:field('model'),imageAspectRatio:field('1:1'),imageSize:field('1K'),mediaTimeoutMs:field(1000)}
+    const service=new GoogleImageService({provider:'google',config,connection,credentials,fetch:fetch as never})
+    await expect(service.generate(' ')).rejects.toMatchObject({code:'invalid-input'})
+    await expect(service.generate('draw',{count:2})).rejects.toMatchObject({code:'invalid-input'})
+    await expect(service.generate('draw',{seed:1,extra:{vendor:true}})).rejects.toThrow(/seed, vendor/)
+    await expect(service.generate('draw',{references:Array.from({length:15},()=>({data:new Blob(['x'])}))})).rejects.toMatchObject({code:'invalid-input'})
+    const controller=new AbortController();controller.abort();await expect(service.generate('draw',{signal:controller.signal})).rejects.toMatchObject({code:'cancelled'})
+    expect(fetch).not.toHaveBeenCalled()
+  })
+  it('requires a model and a valid image answer',async()=>{const base={provider:'google',connection,credentials}
+    const blank=new GoogleImageService({...base,config:{imageModel:field(' '),imageAspectRatio:field('1:1'),imageSize:field('1K'),mediaTimeoutMs:field(1000)},fetch:vi.fn() as never})
+    await expect(blank.generate('draw')).rejects.toMatchObject({code:'not-configured'})
+    const missing=new GoogleImageService({...base,config:{imageModel:field('model'),imageAspectRatio:field('1:1'),imageSize:field('1K'),mediaTimeoutMs:field(1000)},fetch:(async()=>answer([{type:'text',text:'nothing'}])) as never})
+    await expect(missing.generate('draw')).rejects.toMatchObject({code:'unavailable'})
+    for(const data of ['%%%','   ']){const invalid=new GoogleImageService({...base,config:{imageModel:field('model'),imageAspectRatio:field('1:1'),imageSize:field('1K'),mediaTimeoutMs:field(1000)},fetch:(async()=>answer([{type:'image',data}])) as never})
+      await expect(invalid.generate('draw')).rejects.toBeInstanceOf(AiError)
+    }
+  })
 })
 
 describe('Google speech synthesis',()=>{
@@ -26,6 +45,13 @@ describe('Google speech synthesis',()=>{
     const reader=result.audio.getReader();expect(Buffer.from((await reader.read()).value!).toString()).toBe('wav')
   })
   it('lists native voices',async()=>{const service=new GoogleTtsService({provider:'google',config:{ttsModel:field('m'),ttsVoice:field('Kore'),ttsStyle:field(''),ttsFormat:field('audio/wav' as const),ttsSampleRate:field(24000),mediaTimeoutMs:field(1000)},connection,credentials,fetch:(async()=>Response.json({voices:[{id:'Kore',display_name:'Kore',description:'Firm'}]})) as never});await expect(service.voices()).resolves.toEqual([{id:'Kore',name:'Kore',description:'Firm'}])})
+  it('rejects empty, cancelled and unconfigured synthesis',async()=>{const fetch=vi.fn();const service=new GoogleTtsService({provider:'google',config:{ttsModel:field(' '),ttsVoice:field(' '),ttsStyle:field(''),ttsFormat:field('audio/wav' as const),ttsSampleRate:field(0),mediaTimeoutMs:field(1000)},connection,credentials,fetch:fetch as never})
+    await expect(service.synthesize(' ')).rejects.toMatchObject({code:'invalid-input'})
+    const controller=new AbortController();controller.abort();await expect(service.synthesize('hello',{signal:controller.signal})).rejects.toMatchObject({code:'cancelled'})
+    await expect(service.synthesize('hello')).rejects.toMatchObject({code:'not-configured'})
+    expect(fetch).not.toHaveBeenCalled()
+  })
+  it('filters malformed voice rows',async()=>{const service=new GoogleTtsService({provider:'google',config:{ttsModel:field('m'),ttsVoice:field('Kore'),ttsStyle:field(''),ttsFormat:field('audio/wav' as const),ttsSampleRate:field(0),mediaTimeoutMs:field(1000)},connection,credentials,fetch:(async()=>Response.json({voices:[null,'voice',{id:''},{id:'Puck'}]})) as never});await expect(service.voices()).resolves.toEqual([{id:'Puck'}])})
 })
 
 describe('Google transcription',()=>{
@@ -34,5 +60,13 @@ describe('Google transcription',()=>{
     const audio=new Uint8Array(44);const transcript=await service.transcribe({audio,language:'en-US'},new AbortController().signal)
     expect(body).toMatchObject({model:'gemini-3.5-transcribe',input:[{type:'text',text:'Return only the transcript.'},{type:'audio',mime_type:'audio/wav'}],generation_config:{transcription_config:{mode:'verbatim',language_codes:['en-US']}},store:false})
     expect(transcript).toMatchObject({text:'hello world',audioSeconds:0})
+  })
+  it('rejects empty, cancelled, unconfigured and empty-answer transcription',async()=>{const fetch=vi.fn();const blank=new GoogleSttService({provider:'google',config:{sttModel:field(' '),sttPrompt:field(''),mediaTimeoutMs:field(1000)},connection,credentials,fetch:fetch as never})
+    await expect(blank.transcribe({audio:new Uint8Array(),language:'auto'},new AbortController().signal)).rejects.toMatchObject({code:'invalid-input'})
+    const controller=new AbortController();controller.abort();await expect(blank.transcribe({audio:new Uint8Array([1]),language:'auto'},controller.signal)).rejects.toMatchObject({code:'cancelled'})
+    await expect(blank.transcribe({audio:new Uint8Array([1]),language:'auto'},new AbortController().signal)).rejects.toMatchObject({code:'not-configured'})
+    const missing=new GoogleSttService({provider:'google',config:{sttModel:field('model'),sttPrompt:field(''),mediaTimeoutMs:field(1000)},connection,credentials,fetch:(async()=>answer([])) as never})
+    await expect(missing.transcribe({audio:new Uint8Array([1]),language:'auto'},new AbortController().signal)).rejects.toMatchObject({code:'unavailable'})
+    expect(fetch).not.toHaveBeenCalled()
   })
 })

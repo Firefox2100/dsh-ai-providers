@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { AiError } from '@dsh-ai-providers/core'
 import { GoogleEmbeddingService } from '../src/embedding.ts'
 
@@ -42,5 +42,20 @@ describe('Google embeddings', () => {
     const service = new GoogleEmbeddingService({ provider: 'google', config: { embeddingModel: field('gemini-embedding-001'), embeddingDimensions: field(0), embeddingAutoTruncate: field(false), embeddingConcurrency: field(1), embeddingTimeoutMs: field(1000) }, connection: () => ({ baseUrl: 'https://example.test', apiKeyRef: '' }), credentials: () => undefined, fetch: (async () => Response.json({ embedding: {} })) as never })
     await expect(service.embed([' '])).rejects.toMatchObject({ name: 'AiError', code: 'invalid-input' })
     await expect(service.embed(['text'])).rejects.toBeInstanceOf(AiError)
+  })
+
+  it('rejects cancelled and unconfigured requests before contacting Google', async () => {
+    const fetch = vi.fn()
+    const service = new GoogleEmbeddingService({ provider: 'google', config: { embeddingModel: field(' '), embeddingDimensions: field(0), embeddingAutoTruncate: field(false), embeddingConcurrency: field(0), embeddingTimeoutMs: field(1000) }, connection: () => ({ baseUrl: 'https://example.test', apiKeyRef: '' }), credentials: () => undefined, fetch: fetch as never })
+    const controller = new AbortController()
+    controller.abort()
+    await expect(service.embed(['text'], { signal: controller.signal })).rejects.toMatchObject({ code: 'cancelled' })
+    await expect(service.embed(['text'])).rejects.toMatchObject({ code: 'not-configured' })
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('accepts snake-case usage and keeps zero vectors unchanged', async () => {
+    const service = new GoogleEmbeddingService({ provider: 'google', config: { embeddingModel: field('models/gemini-embedding-001'), embeddingDimensions: field(16), embeddingAutoTruncate: field(false), embeddingConcurrency: field(0), embeddingTimeoutMs: field(1000) }, connection: () => ({ baseUrl: 'https://example.test', apiKeyRef: '' }), credentials: () => undefined, fetch: (async () => Response.json({ embedding: { values: [0, 0] }, usage_metadata: { prompt_token_count: 4 } })) as never })
+    await expect(service.embed(['text'])).resolves.toEqual({ vectors: [[0, 0]], model: 'gemini-embedding-001', dimensions: 2, tokens: 4 })
   })
 })
