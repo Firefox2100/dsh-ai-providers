@@ -38,7 +38,7 @@
     "@dsh-ai-providers/core": "workspace:0.8.0"
   },
   "dependencies": {
-    "ws": "^8.22.0",
+    "ws": "^8.23.0",
     "@dsh-ai-providers/runtime": "workspace:0.8.0"
   },
   "devDependencies": {
