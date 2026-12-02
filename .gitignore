@@ -4,3 +4,9 @@ lib/
 coverage/
 .pnpm-store/
 .env
+**/.impeccable/
+**/DESIGN.md
+**/PRODUCT.md
+**/UI_INVENTORY.md
+**/AGENTS.md
+**/PLANS.md

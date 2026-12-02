@@ -1,19 +1,13 @@
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials'
-import { AiError, ImageGenerationService, type GeneratedImage, type ImageGenerationOptions, type ImageGenerationResult, type RequestOption } from '@dsh-ai-providers/core'
+import { AiError, ImageGenerationService, type GeneratedImage, type ImageCapabilities, type ImageGenerationOptions, type ImageGenerationResult, type RequestOption } from '@dsh-ai-providers/core'
 import { download, multimodalUrl, postJson } from './api.ts'
 import { connectionHeaders, type DashScopeConnection } from './connection.ts'
 
 /** DashScope's own controls of one image request. */
 export interface DashScopeImageOptions extends ImageGenerationOptions {
-  /** Output size as `width*height`, such as `1328*1328`. */
-  size?: string
-  /** What the image must not contain (`negative_prompt`, at most 500 characters). */
-  negativePrompt?: string
   /** Whether the model may rewrite the prompt (`prompt_extend`). */
   promptExtend?: boolean
   watermark?: boolean
-  /** The random seed, from 0 to 2147483647. */
-  seed?: number
 }
 
 export const IMAGE_REQUEST_OPTIONS: readonly RequestOption[] = [
@@ -65,15 +59,22 @@ export class DashScopeImageService extends ImageGenerationService<DashScopeImage
 
   get model(): string { return this.deps.config.imageModel.get() }
 
+  override capabilities(): ImageCapabilities {
+    return { negativePrompt: true, seed: true, size: true, steps: false, references: 'reference', maxCount: 4, formats: ['image/png'] }
+  }
+
   async generate(prompt: string, options: DashScopeImageOptions = {}): Promise<ImageGenerationResult> {
     if (prompt.trim() === '') throw new AiError('invalid-input', 'the prompt is empty')
+    const unknown = Object.keys(options.extra ?? {})
+    if (unknown.length > 0) throw new AiError('invalid-input', `the image service does not take: ${unknown.join(', ')}`)
     if (options.signal?.aborted === true) throw new AiError('cancelled', 'cancelled')
     const { config, credentials } = this.deps
     const model = config.imageModel.get().trim()
     if (model === '') throw new AiError('not-configured', 'no image model is configured')
     const connection = this.deps.connection()
     const references = options.references ?? []
-    const size = options.size ?? config.imageSize.get()
+    // the contract writes a size as WIDTHxHEIGHT, this service as width*height
+    const size = (options.size ?? config.imageSize.get()).replace(/^(\d+)x(\d+)$/i, '$1*$2')
     const content = [...await Promise.all(references.map(async reference => ({ image: await dataUrl(reference.data) }))), { text: prompt }]
     const body = await postJson<Answer>(this.send, multimodalUrl(connection.baseUrl), await connectionHeaders(connection, credentials), {
       model,
@@ -93,7 +94,7 @@ export class DashScopeImageService extends ImageGenerationService<DashScopeImage
       const file = await download(this.send, address, config.timeoutMs.get(), options.signal)
       const data = await file.blob()
       const mediaType = file.headers.get('content-type')?.split(';', 1)[0]?.trim() || data.type || 'image/png'
-      return { data, mediaType }
+      return { data, mediaType, ...options.seed === undefined ? {} : { seed: options.seed } }
     }))
     return { images, model }
   }

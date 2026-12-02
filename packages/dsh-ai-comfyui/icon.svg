@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">ComfyUI provider</title>
+  <desc id="desc">Three nodes joined by lines, the last one an image.</desc>
+  <rect width="64" height="64" fill="#0c1720"/>
+  <path fill="none" stroke="#4fb6a6" stroke-width="3" stroke-linecap="round" d="M18 20h10m0 0c6 0 6 24 12 24m-12-24c6 0 6 0 12 0"/>
+  <rect x="8" y="14" width="12" height="12" rx="3" fill="#4fb6a6"/>
+  <rect x="42" y="14" width="14" height="12" rx="3" fill="#4fb6a6"/>
+  <rect x="40" y="38" width="16" height="14" rx="3" fill="none" stroke="#e8f1ef" stroke-width="3"/>
+  <path fill="none" stroke="#e8f1ef" stroke-width="3" stroke-linejoin="round" d="m42 50 4-5 3 3 3-4"/>
+</svg>

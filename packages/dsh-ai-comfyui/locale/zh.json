@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ComfyUI",
+    "description": "通过工作流模板在 ComfyUI 服务器上提供图像生成，并可按需释放其内存。"
+  }
+}

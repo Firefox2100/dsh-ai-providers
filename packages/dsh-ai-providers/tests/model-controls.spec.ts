@@ -26,6 +26,16 @@ describe('route model controls', () => {
 
   afterEach(async () => { await ctx.fiber.dispose() })
 
+  it('reaches the model control of a provider with no language-model route by its id, and prefers a language-model route of that name', async () => {
+    const unload = vi.fn().mockResolvedValue(undefined)
+    registry.register({ id: 'comfyui', label: 'ComfyUI', capabilities: {}, modelControl: { operations: ['status', 'unload'], unload } })
+    expect(controls.operations('comfyui')).toEqual(['status', 'unload'])
+    await controls.unload('comfyui', 'any.safetensors')
+    expect(unload).toHaveBeenCalledWith('comfyui', 'any.safetensors', undefined)
+    expect(() => controls.load('comfyui', 'x')).toThrow(/does not support load/)
+    expect(() => controls.unload('nowhere', 'x')).toThrow(/no language model route/)
+  })
+
   it('publishes the service and delegates every supported operation to the route provider', async () => {
     const status = vi.fn().mockResolvedValue({ state: 'ready', memoryBytes: 12 })
     const load = vi.fn().mockResolvedValue(undefined)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { AI_ERROR_CODES, AiError, CAPABILITIES, DecisionService, EmbeddingService, LlmRequestError, RerankService, SERVICE_NAMES, SttService, TtsService, configuredLlmModel, configuredLlmRoute, cosineSimilarity, credentialHeaders, describeLlmErrorBody, httpFailure, llmTransportFailure, ndjsonLines, requestIdOf, retryAfterMsOf, validateDecisionRequest, validateHttpConnection, requestJson, sseData, streamLlmHttp, localized, parseProviderSlotId, providerSlotId, type DecisionQuestions, type DecisionResult, type DecisionState, type EmbedOptions, type EmbeddingResult, type RerankOptions, type RerankResult, type SpeechInput, type Transcript, type TtsResult } from '../src/index.ts'
+import { AI_ERROR_CODES, BASIC_IMAGE_CAPABILITIES, ImageGenerationService, AiError, CAPABILITIES, DecisionService, EmbeddingService, LlmRequestError, RerankService, SERVICE_NAMES, SttService, TtsService, configuredLlmModel, configuredLlmRoute, cosineSimilarity, credentialHeaders, describeLlmErrorBody, httpFailure, llmTransportFailure, ndjsonLines, requestIdOf, retryAfterMsOf, validateDecisionRequest, validateHttpConnection, requestJson, sseData, streamLlmHttp, localized, parseProviderSlotId, providerSlotId, type DecisionQuestions, type DecisionResult, type DecisionState, type EmbedOptions, type EmbeddingResult, type RerankOptions, type RerankResult, type SpeechInput, type Transcript, type TtsResult } from '../src/index.ts'
 
 class Fake extends EmbeddingService {
   readonly provider = 'fake'
@@ -361,5 +361,23 @@ describe('stream readers', () => {
     let count = 0
     await collect(ndjsonLines(body('1\n', '2\n'), () => count++))
     expect(count).toBe(2)
+  })
+})
+
+describe('ImageGenerationService', () => {
+  class Plain extends ImageGenerationService {
+    readonly provider = 'plain'
+    readonly model = 'plain-1'
+    generate() { return Promise.resolve({ images: [], model: 'plain-1' }) }
+  }
+
+  it('offers only a prompt and one picture back until a provider says more', () => {
+    expect(new Plain().capabilities()).toEqual(BASIC_IMAGE_CAPABILITIES)
+    expect(BASIC_IMAGE_CAPABILITIES).toMatchObject({ negativePrompt: false, seed: false, size: false, steps: false, references: 'none', maxCount: 1 })
+  })
+
+  it('lets a provider report what it does', () => {
+    class Rich extends Plain { override capabilities() { return { ...BASIC_IMAGE_CAPABILITIES, negativePrompt: true, seed: true, references: 'reference' as const } } }
+    expect(new Rich().capabilities()).toMatchObject({ negativePrompt: true, seed: true, references: 'reference' })
   })
 })

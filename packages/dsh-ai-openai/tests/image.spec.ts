@@ -49,6 +49,13 @@ describe('OpenAI-compatible image generation', () => {
     expect(body.getAll('image[]')).toHaveLength(1)
   })
 
+  it('says what it does with the options and refuses another provider\'s inputs', async () => {
+    const { service, settings } = setup()
+    settings['imageOutputFormat'] = 'webp'
+    expect(service.capabilities()).toEqual({ negativePrompt: false, seed: false, size: true, steps: false, references: 'reference', maxCount: 10, formats: ['image/webp'] })
+    await expect(service.generate('A red circle.', { extra: { workflow: 'x' } })).rejects.toMatchObject({ code: 'invalid-input' })
+  })
+
   it('validates prompt, count and compression before sending', async () => {
     const { service } = setup()
     await expect(service.generate(' ')).rejects.toMatchObject({ code: 'invalid-input' })

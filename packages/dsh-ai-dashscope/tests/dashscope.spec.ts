@@ -277,6 +277,20 @@ describe('image generation', () => {
     expect(result.model).toBe('qwen-image-2.0-pro')
   })
 
+  it('takes a size as WIDTHxHEIGHT, says what it does with the options and refuses another provider\'s inputs', async () => {
+    const seen: Record<string, unknown>[] = []
+    const fetcher = (async (url: string, init: RequestInit) => {
+      if (url.endsWith('/generation')) { seen.push(JSON.parse(init.body as string) as Record<string, unknown>); return Response.json({ output: { choices: [{ message: { content: [{ image: 'https://oss.test/1.png' }] } }] } }) }
+      return new Response(new Uint8Array([9]), { headers: { 'content-type': 'image/png' } })
+    }) as unknown as typeof fetch
+    const service = new DashScopeImageService({ config: config(), provider: 'dashscope', connection: () => ({ baseUrl: 'https://dashscope.test/api/v1', apiKeyRef: '' }), credentials: () => undefined, fetch: fetcher })
+    expect(service.capabilities()).toMatchObject({ negativePrompt: true, seed: true, size: true, steps: false, references: 'reference' })
+    const result = await service.generate('a fox', { size: '1328x1328', seed: 3 })
+    expect((seen[0]!['parameters'] as Record<string, unknown>)['size']).toBe('1328*1328')
+    expect(result.images[0]?.seed).toBe(3)
+    await expect(service.generate('a fox', { extra: { workflow: 'x' } })).rejects.toMatchObject({ code: 'invalid-input' })
+  })
+
   it('fails loudly when the answer holds no pictures', async () => {
     const fetcher = (async () => Response.json({ output: { choices: [{ message: { content: [] } }] } })) as unknown as typeof fetch
     const service = new DashScopeImageService({ config: config(), provider: 'dashscope', connection: () => ({ baseUrl: 'https://dashscope.test/api/v1', apiKeyRef: '' }), credentials: () => undefined, fetch: fetcher })

@@ -49,4 +49,18 @@ describe('LocalAI image generation', () => {
     await expect(service('ignore', send).generate('x')).rejects.toMatchObject({ name: 'AiError' })
     await expect(service('ignore', send).generate(' ')).rejects.toMatchObject({ code: 'invalid-input' })
   })
+
+  it('says what it does with the options, by how references are configured, and sends the negative prompt, seed and size it was given', async () => {
+    expect(service('ignore', vi.fn()).capabilities()).toMatchObject({ negativePrompt: true, seed: true, size: true, steps: true, references: 'none' })
+    expect(service('img2img', vi.fn()).capabilities().references).toBe('repaint')
+    expect(service('ref_images', vi.fn()).capabilities().references).toBe('reference')
+    const send = vi.fn<typeof fetch>().mockImplementation(async () => answer())
+    const result = await service('ignore', send).generate('a lighthouse', { negativePrompt: 'blurry', seed: 7, size: '640x384' })
+    expect(bodies(send)[0]).toMatchObject({ negative_prompt: 'blurry', seed: 7, size: '640x384' })
+    expect(result.images[0]?.seed).toBe(7)
+  })
+
+  it('refuses inputs that are another provider\'s, instead of dropping them', async () => {
+    await expect(service('ignore', vi.fn()).generate('a lighthouse', { extra: { workflow: 'x' } })).rejects.toMatchObject({ code: 'invalid-input' })
+  })
 })

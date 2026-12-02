@@ -1,0 +1,83 @@
+---
+title: ComfyUI
+sidebar_position: 7
+---
+
+`@dsh-ai-providers/comfyui` 在你自己运行的 [ComfyUI](https://github.com/comfyanonymous/ComfyUI) 服务器上生成图片，并且可以在其他程序需要显存时让服务器释放内存。它只提供一种能力，即图像生成，使用与其他提供方相同的 `ctx.imageGeneration` 服务，所以切换提供方时消费方插件不需要改动。
+
+ComfyUI 没有固定的请求格式：它运行一张由节点组成的图。因此本提供方把这张图当作数据：用请求填充工作流，按服务器报告的节点列表和模型文件检查它，提交排队，再取回图片。
+
+## 配置连接
+
+打开 **设置 > 提供方 > ComfyUI 连接**。默认连接是 `http://localhost:8188`，不带凭证。只有当服务器位于需要 Bearer 令牌的代理之后，才需要设置凭证引用。
+
+## 用什么来绘制
+
+| 设置 | 默认值 | 含义 |
+| --- | --- | --- |
+| 模型文件 | 空 | 服务器上已安装的检查点或扩散模型文件。留空时选一个已安装的。 |
+| 工作流 | `auto` | `auto` 选择该模型文件所属的内置工作流；`checkpoint`、`anima`、`z-image` 指定一个；`custom` 读取工作流文件中的文档。 |
+| 工作流文件 | 空 | `custom` 使用的工作流文档路径，文件变化后会重新读取。 |
+| 图像尺寸 | `1024x1024` | 请求没有给出尺寸时使用，格式为 `宽x高`。 |
+| 参数 | `{}` | 工作流参数的取值，例如 `steps`、`cfg`、`sampler`。 |
+| 绘制后释放 | `never` | 设为 `each` 时，每张图之后都让服务器卸载模型。 |
+| 超时 | 10 分钟 | 一张图最长可以花多久。 |
+
+内置三种工作流，只使用 ComfyUI 自带的节点：
+
+| 工作流 | 适用 | 参数（默认值） |
+| --- | --- | --- |
+| `checkpoint` | Stable Diffusion 检查点：1.5、XL、Pony、Illustrious 文件 | checkpoint、steps（25）、cfg（7）、sampler（`euler`）、scheduler（`normal`） |
+| `anima` | Anima 扩散模型文件，带各自的文本编码器和 VAE | unet、clip、vae、steps、cfg、sampler（`euler`）、scheduler（`simple`）。turbo 文件用 8 步、cfg 1，基础文件用 30 步、cfg 4。 |
+| `z-image` | Z-Image Turbo，不使用引导，所以负面提示词没有效果 | unet、clip、vae、steps（8）、cfg（1）、shift（3）、sampler（`res_multistep`）、scheduler（`simple`） |
+
+除非你指定，模型文件、文本编码器和 VAE 都从服务器已安装的内容中选取。指定了未安装的名称会被拒绝，并列出已安装的名称。
+
+## 工作流文档
+
+自定义工作流是一份 JSON 文档：
+
+```json
+{
+  "format": "dsh-comfyui-workflow/v1",
+  "name": "my-workflow",
+  "params": { "steps": { "type": "integer", "default": 20, "min": 1, "max": 100 } },
+  "graph": {
+    "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "SDXL/sd_xl_base_1.0.safetensors" } },
+    "2": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "${prompt}" } }
+  }
+}
+```
+
+`graph` 是 ComfyUI API 格式的图（在编辑器里用 **Save (API format)** 导出）。文本输入中可以写 `${slot}` 占位符。整个字符串恰好是一个占位符时，取值保持原样，所以数字仍是数字。
+
+| 槽位 | 填入内容 |
+| --- | --- |
+| `prompt`、`negative` | 请求的提示词和负面提示词（没有时为空文本）。 |
+| `seed` | 请求的种子，或一个随机种子。实际使用的种子会随图片一起返回。 |
+| `width`、`height` | 请求的尺寸。 |
+| `ref.0`、`ref.1` …… | 请求的参考图上传到服务器后的文件名。把它放在 `LoadImage` 节点的 `image` 输入里。 |
+| `params` 中的任何名称 | 工作流的默认值，然后是“参数”设置，再然后是请求的 `extra`。 |
+
+参数有类型（`integer`、`number`、`string`、`boolean`、`choice`）和默认值。`choice` 指明某个节点输入，其已安装的选项就是可选值。默认值为 `null` 时，取值交给内置工作流的解析器。
+
+图提交之前，提供方会对照服务器的节点列表检查：不存在的节点类、漏掉的必填输入、指向不存在的节点或输出的连线，以及未安装的模型名。服务器自己的校验仍会运行，其原因会按节点逐条返回。
+
+图需要一个输出节点，通常是 `PreviewImage`，它把图片放在 ComfyUI 的临时文件夹中。`SaveImage` 也可以，但会写满输出文件夹。
+
+## 请求带的设置
+
+请求可以给出 `size`、`steps`、`seed` 和负面提示词。其余的都属于工作流，用参数名放在 `extra` 里；工作流没有声明的名称会被拒绝。`extra.workflow` 可以为这一次请求带来整份工作流文档。
+
+`capabilities()` 会说明当前工作流如何使用这些选项：是否使用负面提示词、种子、尺寸、步数，以及是否接受参考图。
+
+## 内存
+
+提供方以自己的 id `comfyui` 注册了一个模型控制。它报告服务器是否在工作以及占用多少显存；卸载操作会让服务器卸载模型并释放内存。资源管理器用它把 GPU 还给语言模型。ComfyUI 空闲时不会自己释放内存：要么把“绘制后释放”设为 `each`，要么运行一个在空闲时释放内存的节点。
+
+## 限制
+
+- 进度通过轮询服务器读取，不使用它的 WebSocket。
+- 一次调用最多返回四张图，一张接一张地生成。
+- 不支持视频和音频输出。
+- 设置表单由配置生成，目前没有测试连接按钮。

@@ -1,0 +1,83 @@
+---
+title: ComfyUI
+sidebar_position: 7
+---
+
+`@dsh-ai-providers/comfyui` draws pictures on a [ComfyUI](https://github.com/comfyanonymous/ComfyUI) server you run yourself, and can free that server's memory when something else needs it. It offers one capability, image generation, behind the same `ctx.imageGeneration` service as the other providers, so a consumer plugin does not change when you switch.
+
+ComfyUI has no fixed request: it runs a graph of nodes. The provider therefore treats the graph as data. It fills a workflow with the request, checks it against the node list and model files the server reports, queues it and brings the picture back.
+
+## Configure a connection
+
+Open **Settings > Providers > ComfyUI connections**. The default connection is `http://localhost:8188` with no credential. Set a credential reference only when the server is behind a proxy that asks for a bearer token.
+
+## What a request is drawn with
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Model file | empty | A checkpoint or diffusion model file installed on the server. Empty picks one that is installed. |
+| Workflow | `auto` | `auto` takes the built-in workflow the model file belongs to. `checkpoint`, `anima`, `z-image` choose one. `custom` reads the document at the workflow file. |
+| Workflow file | empty | The path of a workflow document for `custom`. It is read again when the file changes. |
+| Image size | `1024x1024` | `WIDTHxHEIGHT` when a request gives none. |
+| Parameters | `{}` | Values for the workflow's parameters, such as `steps`, `cfg`, `sampler`. |
+| Free after | `never` | `each` asks the server to unload its models after every picture. |
+| Timeout | 10 minutes | The longest one picture may take. |
+
+Three workflows are built in, written with ComfyUI's own nodes only:
+
+| Workflow | For | Parameters (defaults) |
+| --- | --- | --- |
+| `checkpoint` | Stable Diffusion checkpoints: 1.5, XL, Pony and Illustrious files | checkpoint, steps (25), cfg (7), sampler (`euler`), scheduler (`normal`) |
+| `anima` | Anima diffusion files, with their own text encoder and VAE | unet, clip, vae, steps, cfg, sampler (`euler`), scheduler (`simple`). A turbo file uses 8 steps and cfg 1, a base file 30 and 4. |
+| `z-image` | Z-Image Turbo, which uses no guidance, so a negative prompt has no effect | unet, clip, vae, steps (8), cfg (1), shift (3), sampler (`res_multistep`), scheduler (`simple`) |
+
+The model files, text encoder and VAE are picked from what the server has installed unless you name them. A name that is not installed is refused with the list of installed ones.
+
+## Workflow documents
+
+A custom workflow is a JSON document:
+
+```json
+{
+  "format": "dsh-comfyui-workflow/v1",
+  "name": "my-workflow",
+  "params": { "steps": { "type": "integer", "default": 20, "min": 1, "max": 100 } },
+  "graph": {
+    "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "SDXL/sd_xl_base_1.0.safetensors" } },
+    "2": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "${prompt}" } }
+  }
+}
+```
+
+`graph` is a graph in ComfyUI's API format (export it with **Save (API format)** in the editor). A text input may hold `${slot}` placeholders. A string that is exactly one placeholder takes the value as it is, so a number stays a number.
+
+| Slot | Filled with |
+| --- | --- |
+| `prompt`, `negative` | The request's prompt and negative prompt (empty text when none). |
+| `seed` | The request's seed, or a random one. The seed used is reported on the picture. |
+| `width`, `height` | The request's size. |
+| `ref.0`, `ref.1`, … | The names of the request's reference images after they are uploaded to the server. Put one in a `LoadImage` node's `image` input. |
+| any name in `params` | The workflow's default, then the Parameters setting, then the request's `extra`. |
+
+A parameter has a type (`integer`, `number`, `string`, `boolean`, `choice`) and a default. A `choice` names the node input whose installed options are its choices. A default of `null` leaves the value to the built-in workflow's resolver.
+
+Before a graph is queued, the provider checks it against the server's node list: node classes that do not exist, required inputs left out, links to missing nodes or outputs, and model names that are not installed. The server's own validation still runs, and its reasons are returned node by node.
+
+The graph needs an output node, usually `PreviewImage`, which keeps its pictures in ComfyUI's temporary folder. `SaveImage` works too and fills the output folder.
+
+## Settings that a request carries
+
+A request can give `size`, `steps`, `seed` and a negative prompt. Anything else belongs to the workflow and goes in `extra` under the parameter's name; a name the workflow does not declare is refused. `extra.workflow` brings a whole workflow document for that one request.
+
+`capabilities()` says what the active workflow does with the options: whether it uses a negative prompt, a seed, a size, steps, and whether it takes reference images.
+
+## Memory
+
+The provider registers a model control under its own id, `comfyui`. It reports whether the server is working and how much video memory it holds, and its unload asks the server to unload its models and free memory. A residency manager uses this to hand the GPU back to a language model. ComfyUI does not release memory by itself when idle; either set Free after to `each`, or run a node that frees memory on idle.
+
+## Limits
+
+- Progress is read by polling the server, not over its WebSocket.
+- A call returns at most four pictures, one after another.
+- Video and audio outputs are not supported.
+- The settings form is generated from the configuration; there is no connection test button yet.

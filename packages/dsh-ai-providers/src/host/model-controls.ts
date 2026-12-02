@@ -32,6 +32,8 @@ export class ModelControls extends Service implements AiModelControls {
         return service.modelControl
       }
     }
+    const own = this.registry.list().find(provider => provider.id === route && provider.modelControl !== undefined)
+    if (own?.modelControl !== undefined) return own.modelControl
     throw new AiError('not-configured', `there is no language model route "${route}"`)
   }
 

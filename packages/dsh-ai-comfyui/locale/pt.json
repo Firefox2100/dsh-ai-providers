@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ComfyUI",
+    "description": "Oferece geração de imagens num servidor ComfyUI a partir de modelos de fluxo de trabalho e liberta a sua memória quando pedido."
+  }
+}

@@ -73,9 +73,15 @@ The native Alibaba Cloud DashScope provider. It supplies language-model routes o
 
 See [DashScope](../official-providers/dashscope) for configuration and native API behavior.
 
+## `@dsh-ai-providers/comfyui`
+
+The ComfyUI provider. It supplies image generation by filling a workflow template (three are built in, custom ones are JSON documents) with the request, checking it against the server's own node list and installed models, queueing it and returning the picture with its seed. It also registers a model control under its own id, so a residency manager can ask whether the server is working and have it free its memory.
+
+See [ComfyUI](../official-providers/comfyui) for configuration and the workflow format.
+
 ## `@dsh-ai-providers/all`
 
-The metadata-only DSH bundle. It installs the runtime and all eight provider plugins maintained by this project.
+The metadata-only DSH bundle. It installs the runtime and all nine provider plugins maintained by this project.
 
 ## Choosing dependencies
 

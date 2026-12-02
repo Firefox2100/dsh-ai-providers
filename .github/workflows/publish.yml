@@ -122,6 +122,9 @@ jobs:
       - name: Publish DashScope provider
         if: steps.published.outputs.dashscope != 'true'
         run: pnpm run release:publish -- dsh-ai-dashscope
+      - name: Publish ComfyUI provider
+        if: steps.published.outputs.comfyui != 'true'
+        run: pnpm run release:publish -- dsh-ai-comfyui
       - name: Publish TypeSafe provider
         if: steps.published.outputs.typesafe != 'true'
         run: pnpm run release:publish -- dsh-ai-typesafe

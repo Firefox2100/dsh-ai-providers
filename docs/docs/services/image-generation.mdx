@@ -17,6 +17,18 @@ const [{data, mediaType, revisedPrompt}] = result.images
 
 `count` must be a positive integer. References contain an image blob and an optional provider-neutral description. A provider may impose its own count and input limits.
 
+## Options every provider has
+
+| Option | Meaning |
+| --- | --- |
+| `negativePrompt` | What the picture must not show, where the provider has such an input |
+| `size` | `WIDTHxHEIGHT` in pixels; a provider whose own notation differs converts it |
+| `seed` | A fixed seed for a repeatable result; the seed used is returned on each image as `seed` |
+| `steps` | Sampling steps, where the provider has them |
+| `extra` | Inputs that are only one provider's, under the names its `requestOptions` declare. A key the provider does not know is refused with `invalid-input`, not ignored |
+
+A provider says what it does with them through `capabilities()`: whether it takes a negative prompt, a seed, a size and steps, how it uses `references` (`none`, `repaint` for image to image, or `reference` for pictures to resemble), the most pictures one call returns, and the media types it returns. A provider that says nothing is taken to offer a prompt and one PNG back, so a consumer can shape its request to what the provider will use instead of sending what would be dropped.
+
 ## OpenAI-compatible options
 
 | Option | Meaning |

@@ -1,5 +1,5 @@
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials'
-import { AiError, ImageGenerationService, httpFailure, readJson, type ImageGenerationOptions, type ImageGenerationResult } from '@dsh-ai-providers/core'
+import { AiError, ImageGenerationService, httpFailure, readJson, type ImageCapabilities, type ImageGenerationOptions, type ImageGenerationResult } from '@dsh-ai-providers/core'
 import type { Config } from './config.ts'
 import { connectionHeaders, type OpenAiConnection } from './connection.ts'
 
@@ -38,8 +38,14 @@ export class OpenAiImageGenerationService extends ImageGenerationService<OpenAiI
   constructor(private readonly deps: OpenAiImageDeps) { super(); this.provider = deps.provider ?? 'openai'; this.send = deps.fetch ?? fetch }
   get model(): string { return this.deps.config.imageModel.get() }
 
+  override capabilities(): ImageCapabilities {
+    return { negativePrompt: false, seed: false, size: true, steps: false, references: 'reference', maxCount: 10, formats: [MEDIA_TYPES[this.deps.config.imageOutputFormat.get()]] }
+  }
+
   async generate(prompt: string, options: OpenAiImageOptions = {}): Promise<ImageGenerationResult> {
     if (prompt.trim() === '') throw new AiError('invalid-input', 'the image prompt is empty')
+    const unknown = Object.keys(options.extra ?? {})
+    if (unknown.length > 0) throw new AiError('invalid-input', `the image service does not take: ${unknown.join(', ')}`)
     if (options.signal?.aborted === true) throw new AiError('cancelled', 'cancelled')
     const model = this.deps.config.imageModel.get().trim()
     if (model === '') throw new AiError('not-configured', 'no image generation model is configured')

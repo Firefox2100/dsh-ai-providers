@@ -1,5 +1,5 @@
 import type { Capability, CapabilityServices } from './capabilities.ts'
-import type { LlmPolicy, LlmService } from './llm.ts'
+import type { LlmModelControl, LlmPolicy, LlmService } from './llm.ts'
 import type { RequestOption } from './options.ts'
 
 /**
@@ -22,6 +22,8 @@ export interface AiProvider {
   capabilities: { [C in Capability]?: ServiceFactory<C> }
   /** The provider's language models. Unlike the capabilities, every provider that offers them is in use at once: each serves its own routes. */
   llm?: () => LlmService
+  /** Administrative operations for the models of a provider that has no language-model route (an image server): addressed by the provider's id as the route. */
+  modelControl?: LlmModelControl
   /** What can be set per request for each capability the provider offers, beyond the options every provider has. */
   requestOptions?: { [C in Capability]?: readonly RequestOption[] }
 }

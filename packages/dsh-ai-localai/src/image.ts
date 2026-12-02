@@ -1,15 +1,10 @@
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials'
-import { AiError, ImageGenerationService, httpFailure, readJson, type ImageGenerationOptions, type ImageGenerationResult, type GeneratedImage } from '@dsh-ai-providers/core'
+import { AiError, ImageGenerationService, httpFailure, readJson, type ImageCapabilities, type ImageGenerationOptions, type ImageGenerationResult, type GeneratedImage } from '@dsh-ai-providers/core'
 import { connectionHeaders, type OpenAiConnection } from '@dsh-ai-providers/openai-compatible'
 import type { Config } from './config.ts'
 import { PROVIDER_ID } from './ids.ts'
 
-export interface LocalAiImageOptions extends ImageGenerationOptions {
-  size?: string
-  steps?: number
-  negativePrompt?: string
-  seed?: number
-}
+export type LocalAiImageOptions = ImageGenerationOptions
 
 export interface LocalAiImageDeps {
   config: Config
@@ -53,8 +48,15 @@ export class LocalAiImageGenerationService extends ImageGenerationService<LocalA
   constructor(private readonly deps: LocalAiImageDeps) { super(); this.send = deps.fetch ?? fetch }
   get model(): string { return this.deps.config.imageModel.get() }
 
+  override capabilities(): ImageCapabilities {
+    const mode = this.deps.config.imageReferences.get()
+    return { negativePrompt: true, seed: true, size: true, steps: true, references: mode === 'ignore' ? 'none' : mode === 'img2img' ? 'repaint' : 'reference', maxCount: 1, formats: ['image/png'] }
+  }
+
   async generate(prompt: string, options: LocalAiImageOptions = {}): Promise<ImageGenerationResult> {
     if (prompt.trim() === '') throw new AiError('invalid-input', 'the image prompt is empty')
+    const unknown = Object.keys(options.extra ?? {})
+    if (unknown.length > 0) throw new AiError('invalid-input', `the image service does not take: ${unknown.join(', ')}`)
     if (options.signal?.aborted === true) throw new AiError('cancelled', 'cancelled')
     const model = this.model.trim()
     if (model === '') throw new AiError('not-configured', 'no image generation model is configured')
@@ -75,7 +77,7 @@ export class LocalAiImageGenerationService extends ImageGenerationService<LocalA
         const steps = this.deps.config.imageHighresSteps.get()
         image = await this.render(connection.baseUrl, headers, model, { prompt, size: scaledSize(size, this.deps.config.imageHighresScale.get()), steps: steps > 0 ? steps : options.steps, given: { field: 'files', images: [image.data] } }, options)
       }
-      images.push(image)
+      images.push(options.seed === undefined ? image : { ...image, seed: options.seed })
     }
     return { images, model }
   }

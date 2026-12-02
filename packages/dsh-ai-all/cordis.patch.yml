@@ -15,5 +15,7 @@
       name: '@dsh-ai-providers/cohere'
     - id: ai-dashscope
       name: '@dsh-ai-providers/dashscope'
+    - id: ai-comfyui
+      name: '@dsh-ai-providers/comfyui'
     - id: ai-typesafe
       name: '@dsh-ai-providers/typesafe'

@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-comfyui
+      name: '@dsh-ai-providers/comfyui'
