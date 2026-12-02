@@ -79,9 +79,15 @@ ComfyUI 提供方。它通过用请求填充工作流模板（内置三种，自
 
 配置与工作流格式请参阅 [ComfyUI](../official-providers/comfyui)。
 
+## `@dsh-ai-providers/google`
+
+Google AI 原生提供方。首个实现通过 Gemini Developer API 的 Interactions 端点提供语言模型路由，包括流式文本、思考摘要、函数调用、图像输入、原生生成控制项、用量报告和模型发现。其他 Gemini 原生能力会在后续独立增量中加入。
+
+配置与当前能力范围请参阅 [Google AI](../official-providers/google)。
+
 ## `@dsh-ai-providers/all`
 
-仅含元数据的 DSH 软件包组合，用于安装运行时及九个由本项目维护的提供方插件。
+仅含元数据的 DSH 软件包组合，用于安装运行时及十个由本项目维护的提供方插件。
 
 ## 选择依赖
 
@@ -97,6 +103,6 @@ ComfyUI 提供方。它通过用请求填充工作流模板（内置三种，自
 
 ## 整合包与库包
 
-运行时和九个厂商包是带有整合元数据的 DSH 插件。`core`、`openai-compatible`、`jina-cohere` 与 `systemone` 是库：它们作为依赖安装，不是用户在配置档案中启用的行。`all` 只包含整合元数据，不会增加另一层运行时实现，因此不会引入重复服务层。
+运行时和十个厂商包是带有整合元数据的 DSH 插件。`core`、`openai-compatible`、`jina-cohere` 与 `systemone` 是库：它们作为依赖安装，不是用户在配置档案中启用的行。`all` 只包含整合元数据，不会增加另一层运行时实现，因此不会引入重复服务层。
 
 同一发行版中的所有公共包使用相同版本。直接声明多个依赖时应保持版本一致，尤其是针对共享契约编译的提供方实现。

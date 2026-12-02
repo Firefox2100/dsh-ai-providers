@@ -33,6 +33,7 @@
     "@dsh-ai-providers/cohere": "workspace:0.8.0",
     "@dsh-ai-providers/dashscope": "workspace:0.8.0",
     "@dsh-ai-providers/comfyui": "workspace:0.8.0",
+    "@dsh-ai-providers/google": "workspace:0.8.0",
     "@dsh-ai-providers/typesafe": "workspace:0.8.0"
   }
 }

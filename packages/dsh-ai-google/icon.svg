@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Google AI provider</title>
+  <desc id="desc">A four-colour sparkle mark.</desc>
+  <rect width="64" height="64" rx="12" fill="#fff"/>
+  <path fill="#4285f4" d="M32 7c1.8 12.4 7.6 18.2 20 20-12.4 1.8-18.2 7.6-20 20-1.8-12.4-7.6-18.2-20-20 12.4-1.8 18.2-7.6 20-20Z"/>
+  <path fill="#ea4335" d="M32 7c1.8 12.4 7.6 18.2 20 20H32Z"/>
+  <path fill="#fbbc04" d="M52 27c-12.4 1.8-18.2 7.6-20 20V27Z"/>
+  <path fill="#34a853" d="M32 47c-1.8-12.4-7.6-18.2-20-20h20Z"/>
+</svg>

@@ -17,5 +17,7 @@
       name: '@dsh-ai-providers/dashscope'
     - id: ai-comfyui
       name: '@dsh-ai-providers/comfyui'
+    - id: ai-google
+      name: '@dsh-ai-providers/google'
     - id: ai-typesafe
       name: '@dsh-ai-providers/typesafe'

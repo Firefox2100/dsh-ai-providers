@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-google
+      name: '@dsh-ai-providers/google'

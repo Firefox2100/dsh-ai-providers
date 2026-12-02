@@ -72,6 +72,7 @@ DSH AI Providers 面向需要接入多种 AI 能力的插件。用户只需配�
 | `@dsh-ai-providers/cohere` | 通过 Cohere 原生 API 提供语言模型、嵌入和重排序 |
 | `@dsh-ai-providers/dashscope` | 通过阿里云 DashScope（通义千问）原生 API 提供语言模型、嵌入、重排序、语音和图像 |
 | `@dsh-ai-providers/comfyui` | 在 ComfyUI 服务器上通过填充工作流模板生成图片，并提供可释放其内存的模型控制 |
+| `@dsh-ai-providers/google` | 通过 Google 原生 Gemini Interactions API 提供语言模型 |
 | `@dsh-ai-providers/jina` | 通过 Jina API 提供重排序和嵌入 |
 | `@dsh-ai-providers/typesafe` | 通过 TypeSafe 托管的 Jev 模型提供决策 |
 | `@dsh-ai-providers/jina-cohere` | 可复用的 Jina 与 Cohere 风格重排序和嵌入传输层；不是插件 |
@@ -87,6 +88,7 @@ DSH AI Providers 面向需要接入多种 AI 能力的插件。用户只需配�
 - [Cohere](https://firefox2100.github.io/dsh-ai-providers/zh-Hans/docs/official-providers/cohere)
 - [DashScope](https://firefox2100.github.io/dsh-ai-providers/zh-Hans/docs/official-providers/dashscope)
 - [ComfyUI](https://firefox2100.github.io/dsh-ai-providers/zh-Hans/docs/official-providers/comfyui)
+- [Google AI](https://firefox2100.github.io/dsh-ai-providers/zh-Hans/docs/official-providers/google)
 - [Jina](https://firefox2100.github.io/dsh-ai-providers/zh-Hans/docs/official-providers/jina)
 - [TypeSafe](https://firefox2100.github.io/dsh-ai-providers/zh-Hans/docs/official-providers/typesafe)
 

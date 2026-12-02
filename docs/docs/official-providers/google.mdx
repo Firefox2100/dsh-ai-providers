@@ -1,0 +1,19 @@
+---
+title: Google AI
+---
+
+`@dsh-ai-providers/google` connects DSH language-model routes to the native Gemini Developer API. It uses the Interactions endpoint rather than an OpenAI-compatible facade, preserving Google's typed streaming steps, function-call identifiers, thought summaries, usage fields, and native request controls.
+
+## Connection
+
+The default API root is `https://generativelanguage.googleapis.com/v1beta`. Store a Gemini API key under the configured credential reference; the default is `GOOGLE_API_KEY`. The profile stores only that reference. Requests send the resolved value as `x-goog-api-key`.
+
+## Language-model routes
+
+Create a route, select the connection, and add model ids available to the account. Discovery reads `GET /models` and lists models that advertise content generation. A model marked for vision receives available DSH image attachments as inline Gemini input.
+
+The provider maps DSH text, thought summaries, function calls, function results, usage, cancellation, timeouts, and retry facts to the native API. Stable controls have typed fields; newer or model-specific Interactions fields belong in the route or model `sampling.body` until their behavior is stable across models.
+
+This first increment provides language models only. Native embeddings, image generation, speech synthesis, and transcription are planned as separate reviewable changes. Reranking and probability-backed decisions are not inferred by prompting a general model.
+
+The implementation is covered by transport fixtures but has not yet been verified against a live Google account.

@@ -52,7 +52,7 @@ jobs:
     name: Publish stable packages
     if: startsWith(github.ref, 'refs/tags/v')
     needs: quality
-    # Publishing is fourteen sequential `npm publish` calls and is not atomic: never let two runs interleave.
+    # Publishing is sixteen sequential `npm publish` calls and is not atomic: never let two runs interleave.
     concurrency:
       group: npm-publish
       cancel-in-progress: false
@@ -125,6 +125,9 @@ jobs:
       - name: Publish ComfyUI provider
         if: steps.published.outputs.comfyui != 'true'
         run: pnpm run release:publish -- dsh-ai-comfyui
+      - name: Publish Google provider
+        if: steps.published.outputs.google != 'true'
+        run: pnpm run release:publish -- dsh-ai-google
       - name: Publish TypeSafe provider
         if: steps.published.outputs.typesafe != 'true'
         run: pnpm run release:publish -- dsh-ai-typesafe

@@ -74,6 +74,7 @@ Consumer plugins depend on the contracts, not a particular vendor package. The r
 | `@dsh-ai-providers/cohere` | Language models, embeddings, and reranking through Cohere's native API |
 | `@dsh-ai-providers/dashscope` | Language models, embeddings, reranking, speech, and images through Alibaba Cloud DashScope's native API (Qwen) |
 | `@dsh-ai-providers/comfyui` | Image generation on a ComfyUI server by filling workflow templates, with a model control that frees its memory |
+| `@dsh-ai-providers/google` | Language models through Google's native Gemini Interactions API |
 | `@dsh-ai-providers/jina` | Reranking and embeddings through Jina's API |
 | `@dsh-ai-providers/typesafe` | Decisions from TypeSafe's hosted Jev model |
 | `@dsh-ai-providers/jina-cohere` | Reusable Jina- and Cohere-style rerank and embedding transports; not a plugin |
@@ -89,6 +90,7 @@ See the individual provider guides for configuration and supported features:
 - [Cohere](https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/cohere)
 - [DashScope](https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/dashscope)
 - [ComfyUI](https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/comfyui)
+- [Google AI](https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/google)
 - [Jina](https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/jina)
 - [TypeSafe](https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/typesafe)
 

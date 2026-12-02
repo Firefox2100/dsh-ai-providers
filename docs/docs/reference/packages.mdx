@@ -79,9 +79,15 @@ The ComfyUI provider. It supplies image generation by filling a workflow templat
 
 See [ComfyUI](../official-providers/comfyui) for configuration and the workflow format.
 
+## `@dsh-ai-providers/google`
+
+The native Google AI provider. Its first implementation supplies language-model routes through the Gemini Developer API's Interactions endpoint, including streaming text, thought summaries, function calls, image input, native generation controls, usage reporting, and model discovery. Further native Gemini capabilities are added in separate increments.
+
+See [Google AI](../official-providers/google) for configuration and current scope.
+
 ## `@dsh-ai-providers/all`
 
-The metadata-only DSH bundle. It installs the runtime and all nine provider plugins maintained by this project.
+The metadata-only DSH bundle. It installs the runtime and all ten provider plugins maintained by this project.
 
 ## Choosing dependencies
 
@@ -97,6 +103,6 @@ Keep `core` as the public type boundary in consumer code. Runtime internals and 
 
 ## Bundle versus library packages
 
-The runtime and eight vendor packages are DSH plugins with bundle metadata. `core`, `openai-compatible`, `jina-cohere`, and `systemone` are libraries: they are installed as dependencies and are not rows a user enables in a profile. The `all` package contains bundle metadata rather than an additional runtime implementation, so it does not introduce another service layer.
+The runtime and ten vendor packages are DSH plugins with bundle metadata. `core`, `openai-compatible`, `jina-cohere`, and `systemone` are libraries: they are installed as dependencies and are not rows a user enables in a profile. The `all` package contains bundle metadata rather than an additional runtime implementation, so it does not introduce another service layer.
 
 All public packages in a release use the same version. Keep package versions aligned when declaring several direct dependencies, especially for a provider implementation compiled against the shared contract.
