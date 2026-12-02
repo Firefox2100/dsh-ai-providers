@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Google AI",
-    "description": "Disponibiliza acesso nativo aos modelos de linguagem da Google."
+    "description": "Disponibiliza acesso nativo aos modelos de linguagem, embeddings, imagens e voz da Google."
   }
 }

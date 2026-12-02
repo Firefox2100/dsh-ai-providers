@@ -14,6 +14,22 @@ Create a route, select the connection, and add model ids available to the accoun
 
 The provider maps DSH text, thought summaries, function calls, function results, usage, cancellation, timeouts, and retry facts to the native API. Stable controls have typed fields; newer or model-specific Interactions fields belong in the route or model `sampling.body` until their behavior is stable across models.
 
-This first increment provides language models only. Native embeddings, image generation, speech synthesis, and transcription are planned as separate reviewable changes. Reranking and probability-backed decisions are not inferred by prompting a general model.
+## Embeddings
+
+Select a connection and configure `gemini-embedding-001` or `gemini-embedding-2`. The service calls the native `models/{model}:embedContent` endpoint once per text, with bounded concurrency, so every input produces one vector even though Embedding 2 aggregates multiple content items in one request.
+
+DSH's query and document roles become `RETRIEVAL_QUERY` and `RETRIEVAL_DOCUMENT` for Embedding 1. Embedding 2 does not accept `taskType`, so the provider applies Google's documented query and document prefixes instead. Vector dimensions are available as a request-level, start-of-session option; automatic truncation is disabled unless explicitly selected. Google normalizes reduced Embedding 2 vectors itself; the provider normalizes reduced Embedding 1 vectors before returning them.
+
+## Images
+
+Image generation and reference-guided editing use the native Interactions API. A request produces one image and may include up to 14 references. DSH pixel dimensions are reduced to an aspect ratio; `aspectRatio` and `imageSize` expose Google's native controls directly. Google does not expose DSH's negative-prompt, seed, or step controls for this API, so the provider refuses them instead of silently ignoring them.
+
+## Speech
+
+Speech synthesis uses Gemini TTS through the native Interactions API. The request can select a prebuilt or custom voice, describe the speaking style, and choose the supported audio format and sample rate. The provider also lists voices through Google's native voices endpoint.
+
+Completed WAV recordings are transcribed through the native Interactions API with the configured transcription model. A BCP-47 language hint is optional. Live transcription is not supplied because this provider implements only DSH's completed-recording service.
+
+Reranking and probability-backed decisions are not inferred by prompting a general model.
 
 The implementation is covered by transport fixtures but has not yet been verified against a live Google account.

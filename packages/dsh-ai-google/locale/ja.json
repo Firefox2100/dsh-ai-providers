@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Google AI",
-    "description": "Google の言語モデルへネイティブに接続します。"
+    "description": "Google の言語モデル、埋め込み、画像、音声へネイティブに接続します。"
   }
 }

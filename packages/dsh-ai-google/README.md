@@ -1,10 +1,10 @@
 # @dsh-ai-providers/google
 
-Native Google Gemini Interactions API language model support for DeepSeek Harness.
+Native Google Gemini language-model, embedding, image-generation, speech-synthesis, and transcription support for DeepSeek Harness.
 
-The plugin plugs Google into the shared runtime, so users configure a connection and DSH-managed credential once and consumer plugins can reuse it. It provides model routes, streaming responses, vision, tool use, reasoning content, usage reporting, and Google-native request controls.
+The plugin plugs Google into the shared runtime, so users configure a connection and DSH-managed credential once and consumer plugins can reuse it. It provides model routes, streaming responses, vision, tool use, reasoning content, usage reporting, Google-native request controls, text embeddings through `embedContent`, and image and speech services through the Interactions API.
 
-Installing it alone does not add an assistant or invoke Google; a consumer plugin must use its model route.
+Installing it alone does not add an assistant or invoke Google; a consumer plugin must use one of its routes or capability services.
 
 ## Install
 

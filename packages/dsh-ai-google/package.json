@@ -1,7 +1,7 @@
 {
   "name": "@dsh-ai-providers/google",
   "version": "0.8.0",
-  "description": "Native Google language model provider for dsh-ai-providers.",
+  "description": "Native Google language model, embedding, image, and speech provider for dsh-ai-providers.",
   "author": {"name": "Firefox2100", "url": "https://github.com/Firefox2100"},
   "type": "module",
   "icon": "./icon.svg",

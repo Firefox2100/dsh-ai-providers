@@ -14,6 +14,22 @@ title: Google AI
 
 提供方把 DSH 的文本、思考摘要、函数调用、函数结果、用量、取消、超时和重试信息映射到原生 API。稳定控制项使用带类型字段；较新或特定模型独有的 Interactions 字段，在其跨模型行为稳定以前应放入路由或模型的 `sampling.body`。
 
-首个增量只提供语言模型。原生嵌入、图像生成、语音合成和语音识别会作为可独立审阅的后续改动加入。重排和带概率的决策不会通过提示通用模型来模拟。
+## 嵌入
+
+选择连接并配置 `gemini-embedding-001` 或 `gemini-embedding-2`。服务通过原生 `models/{model}:embedContent` 端点逐条处理文本，并限制并发数。这样即使 Embedding 2 会聚合单次请求中的多个内容，每个 DSH 输入仍会得到一个独立向量。
+
+对于 Embedding 1，DSH 的查询与文档角色会映射为 `RETRIEVAL_QUERY` 与 `RETRIEVAL_DOCUMENT`。Embedding 2 不接受 `taskType`，因此提供方改用 Google 文档规定的查询和文档前缀。向量维度是必须在会话开始时选定的请求级选项；自动截断只有在明确启用后才会使用。Google 会自行归一化缩短后的 Embedding 2 向量；提供方会在返回前归一化缩短后的 Embedding 1 向量。
+
+## 图像
+
+图像生成与参考图引导的编辑使用原生 Interactions API。每次请求生成一张图像，最多可带 14 张参考图。DSH 的像素尺寸会约分为宽高比；`aspectRatio` 与 `imageSize` 可直接控制 Google 的原生参数。此 API 不提供 DSH 的负面提示词、种子与步数控制，因此提供方会明确拒绝这些参数，而不会静默忽略。
+
+## 语音
+
+语音合成通过原生 Interactions API 使用 Gemini TTS。请求可以选择预置或自定义声音、描述朗读风格，并选择受支持的音频格式与采样率。提供方还会通过 Google 原生声音端点列出可用声音。
+
+已完成的 WAV 录音通过原生 Interactions API 和已配置的转写模型进行识别，也可以提供 BCP-47 语言提示。此提供方只实现 DSH 的完整录音服务，因此不提供实时转写。
+
+重排和带概率的决策不会通过提示通用模型来模拟。
 
 当前实现已有传输夹具测试，但尚未使用真实 Google 账户验证。

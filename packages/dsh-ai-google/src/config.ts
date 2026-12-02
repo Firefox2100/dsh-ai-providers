@@ -47,6 +47,26 @@ export interface Config {
   connections: Volatile<GoogleConnectionConfig[]>
   llmRoutes: Volatile<GoogleLlmRouteConfig[]>
   llmIdleTimeoutMs: Volatile<number>
+  embeddingConnection: Volatile<string>
+  embeddingModel: Volatile<string>
+  embeddingDimensions: Volatile<number>
+  embeddingAutoTruncate: Volatile<boolean>
+  embeddingConcurrency: Volatile<number>
+  embeddingTimeoutMs: Volatile<number>
+  imageConnection: Volatile<string>
+  imageModel: Volatile<string>
+  imageAspectRatio: Volatile<string>
+  imageSize: Volatile<string>
+  ttsConnection: Volatile<string>
+  ttsModel: Volatile<string>
+  ttsVoice: Volatile<string>
+  ttsStyle: Volatile<string>
+  ttsFormat: Volatile<'audio/wav'|'audio/l16'|'audio/mulaw'|'audio/alaw'>
+  ttsSampleRate: Volatile<number>
+  sttConnection: Volatile<string>
+  sttModel: Volatile<string>
+  sttPrompt: Volatile<string>
+  mediaTimeoutMs: Volatile<number>
 }
 
 function samplingSchema() {
@@ -71,4 +91,24 @@ export const Config = z.object({
     sampling: samplingSchema(), headers: z.dict(z.string()), retry: z.any(),
   })).default([]).volatile(),
   llmIdleTimeoutMs: z.natural().default(300_000).volatile(),
+  embeddingConnection: z.string().default('google').volatile(),
+  embeddingModel: z.string().default('gemini-embedding-2').volatile(),
+  embeddingDimensions: z.natural().default(0).volatile(),
+  embeddingAutoTruncate: z.boolean().default(false).volatile(),
+  embeddingConcurrency: z.natural().min(1).default(4).volatile(),
+  embeddingTimeoutMs: z.natural().default(30_000).volatile(),
+  imageConnection: z.string().default('google').volatile(),
+  imageModel: z.string().default('gemini-nano-banana-2.1').volatile(),
+  imageAspectRatio: z.string().default('1:1').volatile(),
+  imageSize: z.string().default('1K').volatile(),
+  ttsConnection: z.string().default('google').volatile(),
+  ttsModel: z.string().default('gemini-3.8-flash-tts').volatile(),
+  ttsVoice: z.string().default('Kore').volatile(),
+  ttsStyle: z.string().default('').volatile(),
+  ttsFormat: z.union(['audio/wav','audio/l16','audio/mulaw','audio/alaw'] as const).default('audio/wav').volatile(),
+  ttsSampleRate: z.natural().default(24_000).volatile(),
+  sttConnection: z.string().default('google').volatile(),
+  sttModel: z.string().default('gemini-3.5-transcribe').volatile(),
+  sttPrompt: z.string().default('').volatile(),
+  mediaTimeoutMs: z.natural().default(300_000).volatile(),
 })

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Google AI",
-    "description": "提供对 Google 语言模型的原生访问。"
+    "description": "提供对 Google 语言模型、嵌入、图像与语音的原生访问。"
   }
 }

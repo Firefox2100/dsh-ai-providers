@@ -94,3 +94,35 @@ export function LlmSettings(props: P & PropsRuntime<'ai.provider.llm'>) {
     </SettingsForm>
   </div>
 }
+
+export function EmbeddingSettings(props: P & PropsRuntime<'ai.provider.embedding'>) {
+  const state = props.useGoogle(value => value)
+  const common = { overriddenLabel: props.t('overridden'), resetLabel: props.t('reset'), invalidLabel: props.t('invalidNumber'), disabled: !state.writable }
+  const field = (id: string, name: 'embeddingModel' | 'embeddingDimensions' | 'embeddingConcurrency' | 'embeddingTimeoutMs', label: string, hint: string, numeric = false) => <SettingsValueField id={`google-${id}`} {...numeric ? { numeric: true } : {}} label={label} hint={hint} {...common} {...state[name]} onEdit={value => { props.edit(name, value) }} onReset={() => { props.resetField(name) }} />
+  return <div className={css.section} data-testid="ai-google-embedding">
+    <h3 className={css.providerTitle}>{props.t('embeddingTitle')}</h3>
+    <p className={css.providerDescription}>{props.t('embeddingDescription')}</p>
+    <SettingsForm labels={formLabels(props.t)} state={state} onSave={props.save} onDiscard={props.discard}>
+      <div className={css.list}>
+        <label className={css.field}><span>{props.t('embeddingConnection')}</span><select value={state.embeddingConnection.text} disabled={!state.writable} onChange={event => { props.edit('embeddingConnection', event.target.value) }}><option value="">{props.t('connectionNone')}</option>{state.connections.map(connection => <option key={connection.id} value={connection.id}>{connection.name}</option>)}</select><small>{props.t('embeddingConnectionHint')}</small></label>
+        {field('embedding-model', 'embeddingModel', props.t('embeddingModel'), props.t('embeddingModelHint'))}
+        {field('embedding-dimensions', 'embeddingDimensions', props.t('embeddingDimensions'), props.t('embeddingDimensionsHint'), true)}
+        <label className={css.field}><span>{props.t('embeddingAutoTruncate')}</span><select value={state.embeddingAutoTruncate.text} disabled={!state.writable} onChange={event => { props.edit('embeddingAutoTruncate', event.target.value) }}><option value="false">{props.t('disabled')}</option><option value="true">{props.t('enabled')}</option></select><small>{props.t('embeddingAutoTruncateHint')}</small></label>
+        {field('embedding-concurrency', 'embeddingConcurrency', props.t('embeddingConcurrency'), props.t('embeddingConcurrencyHint'), true)}
+        {field('embedding-timeout', 'embeddingTimeoutMs', props.t('embeddingTimeout'), props.t('embeddingTimeoutHint'), true)}
+      </div>
+    </SettingsForm>
+  </div>
+}
+
+type MediaField='imageModel'|'imageAspectRatio'|'imageSize'|'ttsModel'|'ttsVoice'|'ttsStyle'|'ttsFormat'|'ttsSampleRate'|'sttModel'|'sttPrompt'|'mediaTimeoutMs'
+function MediaCard({props,capability,title,description,connection,fields}:{props:P;capability:string;title:string;description:string;connection:'imageConnection'|'ttsConnection'|'sttConnection';fields:{name:MediaField;label:string;hint:string;numeric?:boolean}[]}){
+  const state=props.useGoogle(value=>value),common={overriddenLabel:props.t('overridden'),resetLabel:props.t('reset'),invalidLabel:props.t('invalidNumber'),disabled:!state.writable}
+  return <div className={css.section} data-testid={`ai-google-${capability}`}><h3 className={css.providerTitle}>{title}</h3><p className={css.providerDescription}>{description}</p><SettingsForm labels={formLabels(props.t)} state={state} onSave={props.save} onDiscard={props.discard}><div className={css.list}>
+    <label className={css.field}><span>{props.t('connection')}</span><select value={state[connection].text} disabled={!state.writable} onChange={event=>{props.edit(connection,event.target.value)}}><option value="">{props.t('connectionNone')}</option>{state.connections.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    {fields.map(field=><SettingsValueField key={field.name} id={`google-${field.name}`} {...field.numeric===true?{numeric:true}:{}} label={field.label} hint={field.hint} {...common} {...state[field.name]} onEdit={value=>{props.edit(field.name,value)}} onReset={()=>{props.resetField(field.name)}}/>)}
+  </div></SettingsForm></div>
+}
+export function ImageSettings(props:P&PropsRuntime<'ai.provider.image'>){return <MediaCard props={props} capability="image" title={props.t('imageTitle')} description={props.t('imageDescription')} connection="imageConnection" fields={[{name:'imageModel',label:props.t('imageModel'),hint:props.t('imageModelHint')},{name:'imageAspectRatio',label:props.t('imageAspectRatio'),hint:props.t('imageAspectRatioHint')},{name:'imageSize',label:props.t('imageSize'),hint:props.t('imageSizeHint')},{name:'mediaTimeoutMs',label:props.t('mediaTimeout'),hint:props.t('mediaTimeoutHint'),numeric:true}]}/>}
+export function TtsSettings(props:P&PropsRuntime<'ai.provider.tts'>){return <MediaCard props={props} capability="tts" title={props.t('ttsTitle')} description={props.t('ttsDescription')} connection="ttsConnection" fields={[{name:'ttsModel',label:props.t('ttsModel'),hint:props.t('ttsModelHint')},{name:'ttsVoice',label:props.t('ttsVoice'),hint:props.t('ttsVoiceHint')},{name:'ttsStyle',label:props.t('ttsStyle'),hint:props.t('ttsStyleHint')},{name:'ttsFormat',label:props.t('ttsFormat'),hint:props.t('ttsFormatHint')},{name:'ttsSampleRate',label:props.t('ttsSampleRate'),hint:props.t('ttsSampleRateHint'),numeric:true},{name:'mediaTimeoutMs',label:props.t('mediaTimeout'),hint:props.t('mediaTimeoutHint'),numeric:true}]}/>}
+export function SttSettings(props:P&PropsRuntime<'ai.provider.stt'>){return <MediaCard props={props} capability="stt" title={props.t('sttTitle')} description={props.t('sttDescription')} connection="sttConnection" fields={[{name:'sttModel',label:props.t('sttModel'),hint:props.t('sttModelHint')},{name:'sttPrompt',label:props.t('sttPrompt'),hint:props.t('sttPromptHint')},{name:'mediaTimeoutMs',label:props.t('mediaTimeout'),hint:props.t('mediaTimeoutHint'),numeric:true}]}/>}
