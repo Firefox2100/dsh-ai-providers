@@ -16,7 +16,7 @@ export interface GoogleImageDeps { config:Settings; provider:string; connection:
 /** The aspect ratios the API takes; any other ratio is refused, so a size is mapped to the nearest of them. */
 const RATIOS=['1:1','2:3','3:2','3:4','4:3','4:5','5:4','9:16','16:9','21:9','1:8','8:1','1:4','4:1']
 const valueOf=(ratio:string)=>{const [w,h]=ratio.split(':').map(Number);return Math.log(w!/h!)}
-function ratioOf(size:string|undefined):string|undefined { if(size===undefined)return;const match=/^(\d+)x(\d+)$/i.exec(size.trim());if(match===null)return;const w=Number(match[1]),h=Number(match[2]);if(w===0||h===0)return;const wanted=Math.log(w/h);return RATIOS.reduce((best,ratio)=>Math.abs(valueOf(ratio)-wanted)<Math.abs(valueOf(best)-wanted)?ratio:best) }
+function ratioOf(size:string|undefined):string|undefined { if(size===undefined)return;const match=/^(\d+)x(\d+)$/i.exec(size.trim());if(match===null)return;const w=Number(match[1]),h=Number(match[2]);if(w===0||h===0)return;const wanted=Math.log(w/h);return RATIOS.reduce((best,ratio)=>Math.abs(valueOf(ratio)-wanted)<Math.abs(valueOf(best)-wanted)?ratio:best,RATIOS[0]!) }
 const PNG=[0x89,0x50,0x4e,0x47],JPEG=[0xff,0xd8,0xff],WEBP=[0x52,0x49,0x46,0x46]
 const startsWith=(bytes:Uint8Array,sign:readonly number[])=>sign.every((byte,index)=>bytes[index]===byte)
 /** Output image blocks need not name their type, and the API's own default is JPEG, so the bytes decide. */
