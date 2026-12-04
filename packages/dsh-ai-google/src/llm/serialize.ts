@@ -51,9 +51,9 @@ export async function wireConversation(options: GenerateOptions, loadImage?: Ima
     } else if (message.role === 'assistant') {
       const replay = googleReplaySteps(message.source.replayState, message.content.length)
       if (replay !== undefined) input.push(...replay)
+      // without the stored steps a thought is left out: the API takes a thought back only exactly as it sent it, signature included
       else for (const block of message.content) {
         if (block.type === 'text' && block.text !== '') input.push({ type: 'model_output', content: [{ type: 'text', text: block.text }] })
-        else if (block.type === 'reasoning' && block.text !== '') input.push({ type: 'thought', summary: [{ type: 'text', text: block.text }] })
         else if (block.type === 'tool-call') input.push({ type: 'function_call', id: String(block.id), name: block.name, arguments: argumentsOf(block.arguments) })
       }
       for (const block of message.content) if (block.type === 'tool-call') toolNames.set(String(block.id), block.name)

@@ -13,8 +13,14 @@ export const IMAGE_REQUEST_OPTIONS: readonly RequestOption[] = [
 type Settings = Pick<Config,'imageModel'|'imageAspectRatio'|'imageSize'|'mediaTimeoutMs'>
 export interface GoogleImageDeps { config:Settings; provider:string; connection:()=>GoogleConnection; credentials:()=>Pick<CredentialProvider,'resolve'>|undefined; fetch?:typeof fetch }
 
-const gcd=(a:number,b:number):number=>b===0?a:gcd(b,a%b)
-function ratioOf(size:string|undefined):string|undefined { if(size===undefined)return;const match=/^(\d+)x(\d+)$/i.exec(size.trim());if(match===null)return;const w=Number(match[1]),h=Number(match[2]);if(w===0||h===0)return;const by=gcd(w,h);return `${w/by}:${h/by}` }
+/** The aspect ratios the API takes; any other ratio is refused, so a size is mapped to the nearest of them. */
+const RATIOS=['1:1','2:3','3:2','3:4','4:3','4:5','5:4','9:16','16:9','21:9','1:8','8:1','1:4','4:1']
+const valueOf=(ratio:string)=>{const [w,h]=ratio.split(':').map(Number);return Math.log(w!/h!)}
+function ratioOf(size:string|undefined):string|undefined { if(size===undefined)return;const match=/^(\d+)x(\d+)$/i.exec(size.trim());if(match===null)return;const w=Number(match[1]),h=Number(match[2]);if(w===0||h===0)return;const wanted=Math.log(w/h);return RATIOS.reduce((best,ratio)=>Math.abs(valueOf(ratio)-wanted)<Math.abs(valueOf(best)-wanted)?ratio:best) }
+const PNG=[0x89,0x50,0x4e,0x47],JPEG=[0xff,0xd8,0xff],WEBP=[0x52,0x49,0x46,0x46]
+const startsWith=(bytes:Uint8Array,sign:readonly number[])=>sign.every((byte,index)=>bytes[index]===byte)
+/** Output image blocks need not name their type, and the API's own default is JPEG, so the bytes decide. */
+function mediaTypeOf(bytes:Uint8Array,declared:unknown):string{if(startsWith(bytes,PNG))return'image/png';if(startsWith(bytes,JPEG))return'image/jpeg';if(startsWith(bytes,WEBP))return'image/webp';return typeof declared==='string'?declared:'image/png'}
 
 export class GoogleImageService extends ImageGenerationService<GoogleImageOptions>{
   private readonly send:typeof fetch
@@ -25,16 +31,15 @@ export class GoogleImageService extends ImageGenerationService<GoogleImageOption
     if(prompt.trim()==='')throw new AiError('invalid-input','the prompt is empty')
     if(options.signal?.aborted===true)throw new AiError('cancelled','cancelled')
     if((options.count??1)!==1)throw new AiError('invalid-input','Google image generation returns one image per request')
-    const unsupported=['negativePrompt','seed','steps'].filter(key=>options[key as keyof GoogleImageOptions]!==undefined)
-    const unknown=Object.keys(options.extra??{});if(unsupported.length+unknown.length>0)throw new AiError('invalid-input',`the image service does not take: ${[...unsupported,...unknown].join(', ')}`)
+    const unknown=Object.keys(options.extra??{});if(unknown.length>0)throw new AiError('invalid-input',`the image service does not take: ${unknown.join(', ')}`)
     const model=this.model.trim();if(model==='')throw new AiError('not-configured','no image model is configured')
     const refs=options.references??[];if(refs.length>14)throw new AiError('invalid-input','Google image generation accepts at most 14 reference images')
     const input:Record<string,unknown>[]=[{type:'text',text:prompt}]
     for(const reference of refs)input.push({type:'image',data:Buffer.from(await reference.data.arrayBuffer()).toString('base64'),mime_type:reference.data.type||'image/png'})
     const answer=await createInteraction({fetch:this.send,connection:this.deps.connection(),credentials:this.deps.credentials,timeoutMs:this.deps.config.mediaTimeoutMs.get()},{model,input,response_format:{type:'image',aspect_ratio:options.aspectRatio??ratioOf(options.size)??this.deps.config.imageAspectRatio.get(),image_size:options.imageSize??this.deps.config.imageSize.get()},store:false},options.signal)
     const blocks=outputBlocks(answer);const image=blocks.find(block=>block.type==='image');if(image===undefined)throw new AiError('unavailable','the interaction answered without an image')
-    const mediaType=typeof image.mime_type==='string'?image.mime_type:'image/png';const revised=blocks.flatMap(block=>block.type==='text'&&typeof block.text==='string'?[block.text]:[]).join('\n').trim()
-    const generated:GeneratedImage={data:new Blob([decoded(image.data,'image data')],{type:mediaType}),mediaType,...revised===''?{}:{revisedPrompt:revised}}
+    const bytes=decoded(image.data,'image data'),mediaType=mediaTypeOf(bytes,image.mime_type);const revised=blocks.flatMap(block=>block.type==='text'&&typeof block.text==='string'?[block.text]:[]).join('\n').trim()
+    const generated:GeneratedImage={data:new Blob([bytes],{type:mediaType}),mediaType,...revised===''?{}:{revisedPrompt:revised}}
     return{images:[generated],model}
   }
 }

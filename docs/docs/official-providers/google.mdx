@@ -22,7 +22,7 @@ DSH's query and document roles become `RETRIEVAL_QUERY` and `RETRIEVAL_DOCUMENT`
 
 ## Images
 
-Image generation and reference-guided editing use the native Interactions API. A request produces one image and may include up to 14 references. DSH pixel dimensions are reduced to an aspect ratio; `aspectRatio` and `imageSize` expose Google's native controls directly. Google does not expose DSH's negative-prompt, seed, or step controls for this API, so the provider refuses them instead of silently ignoring them.
+Image generation and reference-guided editing use the native Interactions API. A request produces one image and may include up to 14 references. DSH pixel dimensions become the nearest aspect ratio the API accepts (1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 and the extreme 1:4 to 8:1 ratios); the media type of the picture is read from its bytes, since the API's own default is JPEG; `aspectRatio` and `imageSize` expose Google's native controls directly. Google does not expose DSH's negative-prompt, seed, or step controls for this API; like the other providers, this one reports them as unavailable in its capabilities and leaves them out of the request. A provider option it does not know is refused.
 
 ## Speech
 

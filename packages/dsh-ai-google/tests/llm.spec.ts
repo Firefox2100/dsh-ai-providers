@@ -42,6 +42,30 @@ describe('Google stream mapping', () => {
     expect(chunks.at(-1)).toMatchObject({ type: 'finish', reason: { kind: 'tool-calls' }, replayState: { response: { kind: 'google-interactions', version: 1 }, blocks: [{ type: 'thought', signature: 'opaque-signature' }, { type: 'function_call', id: 'tool-1', name: 'inspect', arguments: { place: 'door' } }] } })
   })
 
+  it('reads a thought as the API streams it: the summary in its content, the signature in a delta of its own', async () => {
+    const chunks = await collect(translate(events(
+      { event_type: 'step.start', index: 0, step: { type: 'thought', signature: '', summary: [] } },
+      { event_type: 'step.delta', index: 0, delta: { type: 'thought_summary', content: { type: 'text', text: 'weigh it' } } },
+      { event_type: 'step.delta', index: 0, delta: { type: 'thought_signature', signature: 'EpoG' } },
+      { event_type: 'step.stop', index: 0 },
+      { event_type: 'step.start', index: 1, step: { type: 'model_output' } },
+      { event_type: 'step.delta', index: 1, delta: { type: 'text', text: 'Done.' } },
+      { event_type: 'step.stop', index: 1 },
+      { event_type: 'interaction.completed', interaction: { status: 'completed' } },
+    )))
+    expect(chunks).toContainEqual({ type: 'reasoning-delta', index: 0, text: 'weigh it' })
+    expect(chunks.filter(chunk => chunk.type === 'reasoning-delta')).toHaveLength(1)
+    expect(chunks.at(-1)).toMatchObject({ replayState: { blocks: [{ type: 'thought', signature: 'EpoG', summary: [{ type: 'text', text: 'weigh it' }] }, { type: 'model_output' }] } })
+  })
+
+  it('leaves out a thought it has no stored step for, since the API takes one back only with its signature', async () => {
+    const plain = options()
+    const assistant = plain.messages[1]!
+    if (assistant.role !== 'assistant') throw new Error('test fixture is not an assistant message')
+    plain.messages[1] = { ...assistant, content: [{ type: 'reasoning', text: 'private plan' }, ...assistant.content] } as never
+    expect(JSON.stringify((await wireConversation(plain)).input)).not.toContain('private plan')
+  })
+
   it('replays native steps, including thought signatures, without reconstruction', async () => {
     const replayOptions = options()
     const assistant = replayOptions.messages[1]!

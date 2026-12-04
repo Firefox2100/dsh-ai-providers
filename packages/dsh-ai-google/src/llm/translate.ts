@@ -9,7 +9,7 @@ interface Event {
   event_type?: string
   index?: number
   step?: Record<string, unknown> & { type?: string; id?: string; name?: string; arguments?: unknown; content?: unknown; summary?: unknown }
-  delta?: { type?: string; text?: string; arguments?: string; summary?: string }
+  delta?: { type?: string; text?: string; arguments?: string; summary?: string; signature?: string; content?: { type?: string; text?: string } }
   interaction?: { status?: string; usage?: Usage; error?: unknown }
   error?: unknown
 }
@@ -50,7 +50,9 @@ export async function* translate(events: AsyncIterable<string>): AsyncGenerator<
     } else if (event.event_type === 'step.delta') {
       const block = blocks.get(event.index ?? -1)
       if (block === undefined) continue
-      const value = event.delta?.type === 'arguments_delta' ? event.delta.arguments ?? '' : event.delta?.text ?? event.delta?.summary ?? ''
+      // a thought's signature must go back exactly as received when the conversation is replayed without stored state
+      if (event.delta?.type === 'thought_signature') { if (typeof event.delta.signature === 'string') block.native['signature'] = event.delta.signature; continue }
+      const value = event.delta?.type === 'arguments_delta' ? event.delta.arguments ?? '' : event.delta?.content?.text ?? event.delta?.text ?? event.delta?.summary ?? ''
       block.text += value
       if (block.type === 'tool-call') yield { type: 'tool-call-delta', index: block.index, id: block.id as never, argumentsDelta: value }
       else if (block.type === 'reasoning') yield { type: 'reasoning-delta', index: block.index, text: value }
