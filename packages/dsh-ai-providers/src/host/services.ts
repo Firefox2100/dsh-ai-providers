@@ -8,6 +8,7 @@ import { ConfiguredRerank } from './rerank.ts'
 import { ConfiguredTts } from './tts.ts'
 import { ConfiguredStt } from './stt.ts'
 import { ConfiguredImageGeneration } from './image.ts'
+import { ConfiguredMusicGeneration } from './music.ts'
 import { ConfiguredDecision } from './decision.ts'
 import type { AiProviders } from './registry.ts'
 import type { RequestGate } from './gate.ts'
@@ -26,6 +27,7 @@ export class AiServices {
   readonly stt: ConfiguredStt
   readonly image: ConfiguredImageGeneration
   readonly decision: ConfiguredDecision
+  readonly music: ConfiguredMusicGeneration
   /** What each capability's availability was at the last sync, so a change is the only thing that notifies dependents. */
   private readonly on: Partial<Record<Capability, boolean>> = {}
   private streamingOn = false
@@ -48,6 +50,7 @@ export class AiServices {
     this.stt = new ConfiguredStt({ selected: () => config.stt.get(), registry, ...gate === undefined ? {} : { gate }, ...trace === undefined ? {} : { trace } })
     this.image = new ConfiguredImageGeneration({ selected: () => config.image.get(), registry, ...gate === undefined ? {} : { gate }, ...trace === undefined ? {} : { trace } })
     this.decision = new ConfiguredDecision({ selected: () => config.decision.get(), registry, ...gate === undefined ? {} : { gate }, ...trace === undefined ? {} : { trace } })
+    this.music = new ConfiguredMusicGeneration({ selected: () => config.music.get(), registry, ...gate === undefined ? {} : { gate }, ...trace === undefined ? {} : { trace } })
     this.sync()
     ctx.effect(() => registry.subscribe(() => { this.sync() }), 'dsh-ai-providers: providers changed')
     ctx.on('loader/volatile-update', () => { this.sync() })

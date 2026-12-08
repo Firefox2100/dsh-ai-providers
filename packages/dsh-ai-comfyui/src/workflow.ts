@@ -4,7 +4,7 @@ import { AiError } from '@dsh-ai-providers/core'
 export const WORKFLOW_FORMAT = 'dsh-comfyui-workflow/v1'
 
 /** The slots every request fills: the prompt, what to avoid, the seed and the size; `ref.<n>` names the n-th reference image once it is uploaded. */
-export const REQUEST_SLOTS = ['prompt', 'negative', 'seed', 'width', 'height'] as const
+export const REQUEST_SLOTS = ['prompt', 'negative', 'seed', 'width', 'height', 'seconds', 'lyrics', 'bpm', 'keyscale'] as const
 
 export type ParamType = 'integer' | 'number' | 'string' | 'boolean' | 'choice'
 

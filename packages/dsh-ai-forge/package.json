@@ -1,0 +1,80 @@
+{
+  "name": "@dsh-ai-providers/forge",
+  "version": "0.9.0",
+  "description": "Stable Diffusion WebUI Forge provider for DSH image generation: draws from text, changes a picture whole or where a mask says, and can unload its checkpoint.",
+  "author": {
+    "name": "Firefox2100",
+    "url": "https://github.com/Firefox2100"
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.1 <0.2.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Firefox2100/dsh-ai-providers.git",
+    "directory": "packages/dsh-ai-forge"
+  },
+  "homepage": "https://firefox2100.github.io/dsh-ai-providers/docs/official-providers/forge",
+  "bugs": {
+    "url": "https://github.com/Firefox2100/dsh-ai-providers/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "forge",
+    "stable-diffusion",
+    "ai-provider",
+    "image-generation"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "files": [
+    "icon.svg",
+    "locale",
+    "lib/*.js",
+    "lib/*.js.map",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "GPL-3.0-only",
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.5",
+    "@dsh-ai-providers/core": "workspace:0.9.0"
+  },
+  "devDependencies": {
+    "@dsh-ai-providers/testkit": "workspace:0.0.0",
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.1",
+    "@deepseek-ai/schemastery": "^3.18.5",
+    "@types/node": "^22.20.0",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  },
+  "dependencies": {
+    "@dsh-ai-providers/runtime": "workspace:0.9.0"
+  }
+}

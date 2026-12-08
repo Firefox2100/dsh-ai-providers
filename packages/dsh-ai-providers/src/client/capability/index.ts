@@ -20,6 +20,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
     'ai.stt': CapabilityLocaleKey
     'ai.image': CapabilityLocaleKey
     'ai.decision': CapabilityLocaleKey
+    'ai.music': CapabilityLocaleKey
   }
 }
 
@@ -31,6 +32,7 @@ const NAMESPACES = {
   stt: 'ai.stt',
   image: 'ai.image',
   decision: 'ai.decision',
+  music: 'ai.music',
 } as const satisfies Record<Capability, string>
 
 /** The capabilities page: one nested tab per capability, each selecting its provider and testing it. */

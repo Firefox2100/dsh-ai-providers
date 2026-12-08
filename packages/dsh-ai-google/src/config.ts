@@ -63,6 +63,8 @@ export interface Config {
   ttsStyle: Volatile<string>
   ttsFormat: Volatile<'audio/wav'|'audio/l16'|'audio/mulaw'|'audio/alaw'>
   ttsSampleRate: Volatile<number>
+  musicConnection: Volatile<string>
+  musicModel: Volatile<string>
   sttConnection: Volatile<string>
   sttModel: Volatile<string>
   sttPrompt: Volatile<string>
@@ -107,6 +109,8 @@ export const Config = z.object({
   ttsStyle: z.string().default('').volatile(),
   ttsFormat: z.union(['audio/wav','audio/l16','audio/mulaw','audio/alaw'] as const).default('audio/wav').volatile(),
   ttsSampleRate: z.natural().default(24_000).volatile(),
+  musicConnection: z.string().default('google').volatile(),
+  musicModel: z.string().default('lyria-3.5').volatile(),
   sttConnection: z.string().default('google').volatile(),
   sttModel: z.string().default('gemini-3.5-transcribe').volatile(),
   sttPrompt: z.string().default('').volatile(),

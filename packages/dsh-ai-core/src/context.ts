@@ -27,5 +27,7 @@ declare module '@deepseek-ai/cordis' {
     imageGeneration: CapabilityServices['image']
     /** The decision service the profile has selected: typed questions answered in one pass, as probabilities. Exists only while its provider is selected and loaded. */
     decisions: CapabilityServices['decision']
+    /** The music generation service the profile has selected; exists only while its provider is selected and loaded. */
+    musicGeneration: CapabilityServices['music']
   }
 }

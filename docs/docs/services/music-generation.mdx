@@ -1,0 +1,33 @@
+---
+title: Music generation
+sidebar_position: 7
+---
+
+The selected music service is `ctx.musicGeneration`. It returns a self-contained `Blob` rather than a remote URL.
+
+```ts
+const {track, model} = await ctx.musicGeneration.generate('Warm acoustic folk, soft lute and fiddle, slow', {
+  seconds: 60,
+  bpm: 70,
+  key: 'D major',
+  signal,
+})
+
+const {data, mediaType, seconds, seed} = track
+```
+
+## Options every provider has
+
+| Option | Meaning |
+| --- | --- |
+| `seconds` | The length of the piece. A value outside `capabilities().seconds` is refused with `invalid-input` |
+| `lyrics` | Words to sing. Empty or absent is an instrumental piece. A provider whose `capabilities().lyrics` is false refuses lyrics |
+| `seed` | A fixed seed for a repeatable result; the seed used is returned on the track as `seed` |
+| `bpm`, `key` | Tempo and key such as `D major`, where the provider takes them (`capabilities().tempo`, `capabilities().key`) |
+| `extra` | Inputs that are only one provider's. A key the provider does not know is refused, not ignored |
+
+`capabilities()` also says which media types the service returns and whether it is `remote`: a cloud service competes with nothing on the local machine, so a consumer may generate while a local language model is working. A provider that says nothing is taken to make short instrumental pieces on this machine.
+
+A piece takes seconds to minutes. Pass a `signal` to stop it, and `priority: 'background'` for work that can wait behind a person.
+
+The selected provider is chosen in **Settings → AI Providers → Music**. The **Test** button makes the shortest piece the provider allows.

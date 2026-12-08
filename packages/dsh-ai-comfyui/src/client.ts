@@ -21,6 +21,8 @@ export interface HistoryEntry {
   /** The server's own words when the run failed. */
   failure?: string
   images: RunImage[]
+  /** Sound a run handed back, by the node that handed it. */
+  audio: RunImage[]
 }
 
 export interface SystemStats { devices: { name: string; vramTotal: number; vramFree: number }[] }
@@ -78,7 +80,7 @@ export class ComfyUiClient {
   }
 
   async history(id: string, signal?: AbortSignal): Promise<HistoryEntry | undefined> {
-    const body = await this.json<Record<string, { outputs?: Record<string, { images?: OutputImage[] }>; status?: { status_str?: string; completed?: boolean; messages?: unknown[][] } }>>('GET', `/history/${encodeURIComponent(id)}`, undefined, signal)
+    const body = await this.json<Record<string, { outputs?: Record<string, { images?: OutputImage[]; audio?: OutputImage[] }>; status?: { status_str?: string; completed?: boolean; messages?: unknown[][] } }>>('GET', `/history/${encodeURIComponent(id)}`, undefined, signal)
     const entry = body[id]
     if (entry === undefined) return undefined
     const failed = entry.status?.status_str === 'error'
@@ -87,6 +89,7 @@ export class ComfyUiClient {
       completed: entry.status?.completed === true || failed,
       ...failed ? { failure: message === undefined ? 'the run failed' : `${message.node_type ?? 'a node'} failed: ${message.exception_message ?? 'no reason given'}` } : {},
       images: Object.entries(entry.outputs ?? {}).flatMap(([node, output]) => (output.images ?? []).map(image => ({ ...image, node }))),
+      audio: Object.entries(entry.outputs ?? {}).flatMap(([node, output]) => (output.audio ?? []).map(sound => ({ ...sound, node }))),
     }
   }
 

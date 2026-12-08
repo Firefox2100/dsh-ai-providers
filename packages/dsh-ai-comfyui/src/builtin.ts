@@ -61,7 +61,32 @@ const zImage: WorkflowDocument = {
   }),
 }
 
+/** ACE-Step 1.5: a diffusion model for music with two text encoders and its own VAE; the prompt is the style tags, the lyrics are `[Instrumental]` or words to sing. */
+const aceStep: WorkflowDocument = {
+  format: WORKFLOW_FORMAT, name: 'ace-step',
+  params: {
+    unet: installed('UNETLoader', 'unet_name', 'Model file'), clip1: installed('DualCLIPLoader', 'clip_name1', 'Small text encoder'), clip2: installed('DualCLIPLoader', 'clip_name2', 'Large text encoder'), vae: installed('VAELoader', 'vae_name', 'VAE'),
+    steps: whole(8, 'Sampling steps', 1, 100), shift: decimal(3, 'Sampling shift', 0, 10), sampler: text('euler', 'Sampler'), scheduler: text('simple', 'Scheduler'),
+    textCfg: decimal(2, 'Guidance of the text stage', 0, 10), temperature: decimal(0.85, 'Temperature of the text stage', 0, 2), audioCodes: { type: 'boolean', default: true, label: 'Plan the piece with the language stage first' },
+  },
+  graph: graph({
+    1: ['UNETLoader', { unet_name: '${unet}', weight_dtype: 'default' }],
+    2: ['DualCLIPLoader', { clip_name1: '${clip1}', clip_name2: '${clip2}', type: 'ace', device: 'default' }],
+    3: ['VAELoader', { vae_name: '${vae}' }],
+    4: ['EmptyAceStep1.5LatentAudio', { seconds: '${seconds}', batch_size: 1 }],
+    5: ['TextEncodeAceStepAudio1.5', { clip: ['2', 0], tags: '${prompt}', lyrics: '${lyrics}', seed: '${seed}', bpm: '${bpm}', duration: '${seconds}', timesignature: '4', language: 'en', keyscale: '${keyscale}', generate_audio_codes: '${audioCodes}', cfg_scale: '${textCfg}', temperature: '${temperature}', top_p: 0.9, top_k: 0, min_p: 0 }],
+    6: ['ConditioningZeroOut', { conditioning: ['5', 0] }],
+    7: ['ModelSamplingAuraFlow', { model: ['1', 0], shift: '${shift}' }],
+    8: ['KSampler', { model: ['7', 0], seed: '${seed}', steps: '${steps}', cfg: 1, sampler_name: '${sampler}', scheduler: '${scheduler}', positive: ['5', 0], negative: ['6', 0], latent_image: ['4', 0], denoise: 1 }],
+    9: ['VAEDecodeAudio', { samples: ['8', 0], vae: ['3', 0] }],
+    10: ['SaveAudioMP3', { audio: ['9', 0], filename_prefix: 'dsh/music', quality: 'V0' }],
+  }),
+}
+
 const DOCUMENTS: Record<BuiltinWorkflow, WorkflowDocument> = { checkpoint, anima, 'z-image': zImage }
+
+export const BUILTIN_MUSIC_WORKFLOWS = ['ace-step'] as const
+export const builtinMusicWorkflow = (): WorkflowDocument => structuredClone(aceStep)
 
 export function builtinWorkflow(name: string): WorkflowDocument {
   const found = DOCUMENTS[name as BuiltinWorkflow]
@@ -112,4 +137,17 @@ export function resolveBuiltin(document: WorkflowDocument, info: ObjectInfo, mod
     }
   }
   return out
+}
+
+/** The values the built-in music workflow leaves to what is installed: the model file, its two text encoders and its VAE. What is set explicitly wins. */
+export function resolveMusic(info: ObjectInfo, model: string): Record<string, unknown> {
+  const options = (node: string, input: string) => choicesOf(info, node, input)
+  const encoders = options('DualCLIPLoader', 'clip_name1')
+  const units = options('UNETLoader', 'unet_name')
+  return {
+    unet: model !== '' ? model : pick(units, ['acestep', 'ace_step', 'ace-step']) ?? units?.[0],
+    clip1: pick(encoders, ['0.6b_ace', '0.6b', '0_6b']) ?? encoders?.[0],
+    clip2: pick(options('DualCLIPLoader', 'clip_name2'), ['4b_ace', 'ace15', '4b']) ?? options('DualCLIPLoader', 'clip_name2')?.[0],
+    vae: pick(options('VAELoader', 'vae_name'), ['ace_1', 'ace_step', 'acestep']) ?? options('VAELoader', 'vae_name')?.[0],
+  }
 }

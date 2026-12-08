@@ -1,0 +1,33 @@
+---
+title: 音乐生成
+sidebar_position: 7
+---
+
+所选的音乐服务是 `ctx.musicGeneration`。它返回自包含的 `Blob`，而不是远程 URL。
+
+```ts
+const {track, model} = await ctx.musicGeneration.generate('温暖的原声民谣，轻柔的鲁特琴与提琴，缓慢', {
+  seconds: 60,
+  bpm: 70,
+  key: 'D major',
+  signal,
+})
+
+const {data, mediaType, seconds, seed} = track
+```
+
+## 所有提供方都有的选项
+
+| 选项 | 含义 |
+| --- | --- |
+| `seconds` | 乐曲长度。超出 `capabilities().seconds` 的值会以 `invalid-input` 拒绝 |
+| `lyrics` | 要演唱的歌词。为空或缺省表示纯音乐。`capabilities().lyrics` 为 false 的提供方会拒绝歌词 |
+| `seed` | 固定种子以获得可重复的结果；实际使用的种子会作为 `seed` 返回在音轨上 |
+| `bpm`、`key` | 速度与调式（如 `D major`），仅当提供方支持（`capabilities().tempo`、`capabilities().key`） |
+| `extra` | 仅属于某个提供方的输入。提供方不认识的键会被拒绝，而不是忽略 |
+
+`capabilities()` 还会说明服务返回的媒体类型，以及它是否为 `remote`：云端服务不会占用本机资源，所以调用方可以在本地语言模型工作时同时生成。未作任何说明的提供方，会被当作在本机生成较短纯音乐。
+
+一首乐曲需要几秒到几分钟。传入 `signal` 可以中止，对可以排在人之后的工作传入 `priority: 'background'`。
+
+所用提供方在 **设置 → AI 提供方 → 音乐** 中选择。**测试** 按钮会生成该提供方允许的最短乐曲。

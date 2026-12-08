@@ -1,7 +1,7 @@
 import type { RequestGate } from './gate.ts'
 import { observeCall } from './trace/observe.ts'
 import type { Tracer } from './trace/tracer.ts'
-import { AiError, ImageGenerationService, type AiProviderRegistry, type ImageGenerationOptions, type ImageGenerationResult } from '@dsh-ai-providers/core'
+import { AiError, BASIC_IMAGE_CAPABILITIES, ImageGenerationService, type AiProviderRegistry, type ImageCapabilities, type ImageGenerationOptions, type ImageGenerationResult, type WorkflowCheck } from '@dsh-ai-providers/core'
 
 interface Source { selected: () => string; registry: Pick<AiProviderRegistry, 'get'>; gate?: RequestGate; trace?: Tracer }
 const NONE = 'none'
@@ -10,6 +10,15 @@ export class ConfiguredImageGeneration extends ImageGenerationService {
   constructor(private readonly source: Source) { super() }
   get provider(): string { return this.source.selected() || NONE }
   get model(): string { return this.current()?.model ?? NONE }
+
+  /** What the selected provider does with the options; a consumer that read the default here would leave out what the provider can take. */
+  override capabilities(): ImageCapabilities { return this.current()?.capabilities() ?? BASIC_IMAGE_CAPABILITIES }
+
+  override async checkWorkflow(document: unknown, values: Readonly<Record<string, unknown>> = {}, signal?: AbortSignal): Promise<WorkflowCheck> {
+    const service = this.current()
+    if (service === undefined) throw new AiError('not-configured', 'no image generation provider is selected, or the selected one is not loaded')
+    return await service.checkWorkflow(document, values, signal)
+  }
 
   async generate(prompt: string, options: ImageGenerationOptions = {}): Promise<ImageGenerationResult> {
     const service = this.current()

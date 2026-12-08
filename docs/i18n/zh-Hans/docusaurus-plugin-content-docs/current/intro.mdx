@@ -11,6 +11,7 @@ DSH AI Providers 为 [DeepSeek Harness](https://github.com/DeepSeek-AI/DeepSeek-
 - 带类型、以概率为依据的决策；
 - 文本转语音与语音转文本；
 - 图像生成；
+- 音乐生成；
 - 语言模型路由。
 
 安装运行时及所需的提供方插件，在 DSH 中配置连接，再为各项能力选择提供方。其他插件随后可通过 Cordis 上下文使用所选服务。
@@ -35,6 +36,7 @@ DSH AI Providers 为 [DeepSeek Harness](https://github.com/DeepSeek-AI/DeepSeek-
 | `@dsh-ai-providers/cohere` | Cohere 原生语言模型、嵌入和重排 |
 | `@dsh-ai-providers/dashscope` | DashScope（通义千问）原生语言模型、嵌入、重排、语音和图像 |
 | `@dsh-ai-providers/comfyui` | 在 ComfyUI 服务器上通过工作流模板生成图片，并提供可释放其内存的模型控制 |
+| `@dsh-ai-providers/forge` | 在 Stable Diffusion WebUI Forge 服务器上生成和修改图片，并提供可卸载其模型的模型控制 |
 | `@dsh-ai-providers/jina` | Jina 重排和嵌入 |
 | `@dsh-ai-providers/typesafe` | TypeSafe 的 Jev 决策 |
 | `@dsh-ai-providers/all` | 仅含元数据的完整软件包组合 |
@@ -53,6 +55,8 @@ DSH AI Providers 为 [DeepSeek Harness](https://github.com/DeepSeek-AI/DeepSeek-
 | DashScope | 支持 | 支持 | 支持 | 不支持 | 支持 | 文件 | 支持 |
 | Jina | 不支持 | 支持 | 支持 | 不支持 | 不支持 | 不支持 | 不支持 |
 | TypeSafe | 不支持 | 不支持 | 不支持 | 支持 | 不支持 | 不支持 | 不支持 |
+| ComfyUI | 不支持 | 不支持 | 不支持 | 不支持 | 不支持 | 不支持 | 支持 |
+| Forge | 不支持 | 不支持 | 不支持 | 不支持 | 不支持 | 不支持 | 支持 |
 
 ## 接下来读什么
 
@@ -74,6 +78,7 @@ DSH AI Providers 为 [DeepSeek Harness](https://github.com/DeepSeek-AI/DeepSeek-
 - [`@dsh-ai-providers/dashscope`](./official-providers/dashscope)：通过阿里云 DashScope 原生 API（通义千问）提供语言模型、嵌入、重排、语音合成与识别以及图像生成；
 - [`@dsh-ai-providers/google`](./official-providers/google)：通过 Google 原生 Gemini Interactions API 提供语言模型；
 - [`@dsh-ai-providers/comfyui`](./official-providers/comfyui)：在 ComfyUI 服务器上通过工作流模板生成图片，并提供可释放其内存的模型控制；
+- [`@dsh-ai-providers/forge`](./official-providers/forge)：在 Stable Diffusion WebUI Forge 服务器上生成和修改图片，并提供可卸载其模型的模型控制；
 - [`@dsh-ai-providers/jina`](./official-providers/jina)：Jina 重排和嵌入；
 - [`@dsh-ai-providers/typesafe`](./official-providers/typesafe)：来自 TypeSafe 托管 Jev 模型的决策。
 

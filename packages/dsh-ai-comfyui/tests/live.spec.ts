@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ComfyUiClient, resolveConnection } from '../src/client.ts'
 import { ComfyUiImageService } from '../src/image.ts'
+import { ComfyUiMusicService } from '../src/music.ts'
 
 /**
  * Against a real server, once, by hand:
@@ -32,4 +33,23 @@ describe.skipIf(url === undefined || models.length === 0)('a real ComfyUI server
       console.log(`${model}: ${seconds}s, ${result.images[0]!.data.size} bytes, workflow ${service.configured().name}`)
     }, 900_000)
   }
+})
+
+/** The same, for music: COMFYUI_URL and COMFYUI_MUSIC=1 draw one piece with the built-in ACE-Step workflow and keep it in COMFYUI_OUT. */
+describe.skipIf(url === undefined || process.env['COMFYUI_MUSIC'] === undefined)('a real ComfyUI server, music', () => {
+  it('makes a piece of music', async () => {
+    const config = {
+      connections: field([{ id: 'c', name: 'ComfyUI', baseUrl: url!, apiKeyRef: '' }]), musicConnection: field('c'), musicModel: field(''), musicWorkflow: field('ace-step'), musicWorkflowFile: field(''),
+      musicParams: field({}), freeAfter: field('each'), timeoutMs: field(600_000), pollMs: field(500),
+    } as never
+    const client = new ComfyUiClient({ connection: () => resolveConnection(config, 'c'), credentials: () => undefined, timeoutMs: () => 600_000 })
+    const service = new ComfyUiMusicService({ config, client: () => client, baseUrl: () => url! })
+    const began = Date.now()
+    const result = await service.generate('warm acoustic folk, soft lute and fiddle, cozy tavern, slow', { seconds: 20, seed: 7, bpm: 70, key: 'D major' })
+    const seconds = Math.round((Date.now() - began) / 1000)
+    expect(result.track.data.size).toBeGreaterThan(10_000)
+    expect(result.track.mediaType).toBe('audio/mpeg')
+    if (out !== undefined) { mkdirSync(out, { recursive: true }); writeFileSync(join(out, 'music.mp3'), Buffer.from(await result.track.data.arrayBuffer())) }
+    console.log(`music: ${seconds}s, ${result.track.data.size} bytes, model ${result.model}`)
+  }, 900_000)
 })

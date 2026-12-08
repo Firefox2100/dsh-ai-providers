@@ -11,6 +11,7 @@ The current services are:
 - typed, probability-backed decisions;
 - text-to-speech and speech-to-text;
 - image generation;
+- music generation;
 - language-model routes.
 
 Install the runtime and the provider plugins you need. Configure connections in DSH, select a provider for each capability, then consume the selected service from the Cordis context.
@@ -34,7 +35,8 @@ Provider-specific controls stay with their provider package. The shared contract
 | `@dsh-ai-providers/ollama` | Ollama-native language models and embeddings |
 | `@dsh-ai-providers/cohere` | Cohere-native language models, embeddings, and reranking |
 | `@dsh-ai-providers/dashscope` | DashScope-native (Qwen) language models, embeddings, reranking, speech, and images |
-| `@dsh-ai-providers/comfyui` | ComfyUI image generation from workflow templates, and a model control that frees its memory |
+| `@dsh-ai-providers/comfyui` | ComfyUI image and music generation from workflow templates, and a model control that frees its memory |
+| `@dsh-ai-providers/forge` | Stable Diffusion WebUI Forge image generation and changing pictures, with a model control that unloads its checkpoint |
 | `@dsh-ai-providers/jina` | Jina reranking and embeddings |
 | `@dsh-ai-providers/typesafe` | TypeSafe's Jev decisions |
 | `@dsh-ai-providers/all` | Metadata-only bundle containing the runtime and all providers maintained by this project |
@@ -53,6 +55,8 @@ This table shows what each project-maintained vendor package registers. It descr
 | DashScope | Yes | Yes | Yes | No | Yes | File | Yes |
 | Jina | No | Yes | Yes | No | No | No | No |
 | TypeSafe | No | No | No | Yes | No | No | No |
+| ComfyUI | No | No | No | No | No | No | Yes |
+| Forge | No | No | No | No | No | No | Yes |
 
 ## Where to go next
 
@@ -74,6 +78,7 @@ This project currently maintains ten vendor packages:
 - [`@dsh-ai-providers/dashscope`](./official-providers/dashscope): language models, embeddings, reranking, speech synthesis and recognition, and image generation through Alibaba Cloud DashScope's native API (Qwen);
 - [`@dsh-ai-providers/google`](./official-providers/google): language models through Google's native Gemini Interactions API;
 - [`@dsh-ai-providers/comfyui`](./official-providers/comfyui): image generation on a ComfyUI server from workflow templates, with a model control that frees its memory;
+- [`@dsh-ai-providers/forge`](./official-providers/forge): image generation and changing pictures on a Stable Diffusion WebUI Forge server, with a model control that unloads its checkpoint;
 - [`@dsh-ai-providers/jina`](./official-providers/jina): Jina reranking and embeddings;
 - [`@dsh-ai-providers/typesafe`](./official-providers/typesafe): decisions from TypeSafe's hosted Jev model.
 

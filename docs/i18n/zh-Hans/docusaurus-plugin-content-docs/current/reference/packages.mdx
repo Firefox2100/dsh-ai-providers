@@ -79,9 +79,15 @@ ComfyUI 提供方。它通过用请求填充工作流模板（内置三种，自
 
 配置与工作流格式请参阅 [ComfyUI](../official-providers/comfyui)。
 
+## `@dsh-ai-providers/forge`
+
+Stable Diffusion WebUI Forge 提供方，使用 A1111 网页 API。它提供文生图、按需放大重画，以及整张或按蒙版白色部分修改图片。它还以自己的 id 注册了一个模型控制，用来卸载服务器上的模型。
+
+配置请参阅 [Forge](../official-providers/forge)。
+
 ## `@dsh-ai-providers/google`
 
-Google AI 原生提供方。它通过 Gemini Developer API 的 Interactions 端点提供语言模型路由、图像生成、语音合成和完整录音转写，并通过 `embedContent` 提供文本嵌入。语言模型支持流式文本、思考摘要、函数调用、图像输入、原生生成控制项、用量报告和模型发现。
+Google AI 原生提供方。它通过 Gemini Developer API 的 Interactions 端点提供语言模型路由、图像生成、音乐生成、语音合成和完整录音转写，并通过 `embedContent` 提供文本嵌入。语言模型支持流式文本、思考摘要、函数调用、图像输入、原生生成控制项、用量报告和模型发现。
 
 配置与当前能力范围请参阅 [Google AI](../official-providers/google)。
 

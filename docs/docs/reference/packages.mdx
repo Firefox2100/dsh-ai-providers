@@ -79,9 +79,15 @@ The ComfyUI provider. It supplies image generation by filling a workflow templat
 
 See [ComfyUI](../official-providers/comfyui) for configuration and the workflow format.
 
+## `@dsh-ai-providers/forge`
+
+The Stable Diffusion WebUI Forge provider, over the A1111 web API. It supplies image generation from text, a second larger pass on request, and changing a picture whole or where a mask is white. It also registers a model control under its own id that unloads the server's checkpoint.
+
+See [Forge](../official-providers/forge) for configuration.
+
 ## `@dsh-ai-providers/google`
 
-The native Google AI provider. It supplies language-model routes, image generation, speech synthesis, and completed-recording transcription through the Gemini Developer API's Interactions endpoint, plus text embeddings through `embedContent`. It includes streaming text, thought summaries, function calls, image input, native generation controls, usage reporting, and model discovery.
+The native Google AI provider. It supplies language-model routes, image generation, music generation, speech synthesis, and completed-recording transcription through the Gemini Developer API's Interactions endpoint, plus text embeddings through `embedContent`. It includes streaming text, thought summaries, function calls, image input, native generation controls, usage reporting, and model discovery.
 
 See [Google AI](../official-providers/google) for configuration and current scope.
 

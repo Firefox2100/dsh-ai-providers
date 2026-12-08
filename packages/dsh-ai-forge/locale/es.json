@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Forge",
+    "description": "Genera imágenes en un servidor Stable Diffusion WebUI Forge, cambia imágenes y descarga su checkpoint cuando se le pide."
+  }
+}

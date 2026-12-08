@@ -45,6 +45,7 @@ export function apply(ctx: Context): void {
         'ai.provider.stt': { kind: 'list', scope: 'root' },
         'ai.provider.image': { kind: 'list', scope: 'root' },
         'ai.provider.decision': { kind: 'list', scope: 'root' },
+        'ai.provider.music': { kind: 'list', scope: 'root' },
       },
     }, Section as never))),
     'dsh-ai-providers: settings section',

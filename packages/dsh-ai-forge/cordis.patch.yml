@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-forge
+      name: '@dsh-ai-providers/forge'

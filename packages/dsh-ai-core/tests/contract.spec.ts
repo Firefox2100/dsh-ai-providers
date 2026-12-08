@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { AI_ERROR_CODES, BASIC_IMAGE_CAPABILITIES, ImageGenerationService, AiError, CAPABILITIES, DecisionService, EmbeddingService, LlmRequestError, RerankService, SERVICE_NAMES, SttService, TtsService, configuredLlmModel, configuredLlmRoute, cosineSimilarity, credentialHeaders, describeLlmErrorBody, httpFailure, llmTransportFailure, ndjsonLines, requestIdOf, retryAfterMsOf, validateDecisionRequest, validateHttpConnection, requestJson, sseData, streamLlmHttp, localized, parseProviderSlotId, providerSlotId, type DecisionQuestions, type DecisionResult, type DecisionState, type EmbedOptions, type EmbeddingResult, type RerankOptions, type RerankResult, type SpeechInput, type Transcript, type TtsResult } from '../src/index.ts'
+import { AI_ERROR_CODES, BASIC_IMAGE_CAPABILITIES, BASIC_MUSIC_CAPABILITIES, MusicGenerationService, type MusicGenerationResult, ImageGenerationService, AiError, CAPABILITIES, DecisionService, EmbeddingService, LlmRequestError, RerankService, SERVICE_NAMES, SttService, TtsService, configuredLlmModel, configuredLlmRoute, cosineSimilarity, credentialHeaders, describeLlmErrorBody, httpFailure, llmTransportFailure, ndjsonLines, requestIdOf, retryAfterMsOf, validateDecisionRequest, validateHttpConnection, requestJson, sseData, streamLlmHttp, localized, parseProviderSlotId, providerSlotId, type DecisionQuestions, type DecisionResult, type DecisionState, type EmbedOptions, type EmbeddingResult, type RerankOptions, type RerankResult, type SpeechInput, type Transcript, type TtsResult } from '../src/index.ts'
 
 class Fake extends EmbeddingService {
   readonly provider = 'fake'
@@ -16,7 +16,7 @@ class Fake extends EmbeddingService {
 
 describe('the capabilities', () => {
   it('each have a service name on the context', () => {
-    expect(CAPABILITIES).toEqual(['embedding', 'rerank', 'tts', 'stt', 'image', 'decision'])
+    expect(CAPABILITIES).toEqual(['embedding', 'rerank', 'tts', 'stt', 'image', 'decision', 'music'])
     expect(SERVICE_NAMES.embedding).toBe('embeddings')
   })
 })
@@ -233,7 +233,7 @@ describe('reranking', () => {
   }
 
   it('is a capability with its own service name, scored best first with positions into the list given', async () => {
-    expect(CAPABILITIES).toEqual(['embedding', 'rerank', 'tts', 'stt', 'image', 'decision'])
+    expect(CAPABILITIES).toEqual(['embedding', 'rerank', 'tts', 'stt', 'image', 'decision', 'music'])
     expect(SERVICE_NAMES.rerank).toBe('rerankers')
     const service = new Reverse()
     expect(service.capability).toBe('rerank')
@@ -379,5 +379,21 @@ describe('ImageGenerationService', () => {
   it('lets a provider report what it does', () => {
     class Rich extends Plain { override capabilities() { return { ...BASIC_IMAGE_CAPABILITIES, negativePrompt: true, seed: true, references: 'reference' as const } } }
     expect(new Rich().capabilities()).toMatchObject({ negativePrompt: true, seed: true, references: 'reference' })
+  })
+})
+
+describe('MusicGenerationService', () => {
+  class Tone extends MusicGenerationService {
+    readonly provider = 'fake'
+    readonly model = 'tone'
+    generate(): Promise<MusicGenerationResult> { return Promise.resolve({ track: { data: new Blob(['x']), mediaType: 'audio/mpeg' }, model: this.model }) }
+  }
+  it('is a capability with its own service name; a provider that says nothing is taken to make short instrumental pieces on this machine', async () => {
+    expect(SERVICE_NAMES.music).toBe('musicGeneration')
+    const service = new Tone()
+    expect(service.capability).toBe('music')
+    expect(service.capabilities()).toEqual(BASIC_MUSIC_CAPABILITIES)
+    expect(BASIC_MUSIC_CAPABILITIES).toMatchObject({ lyrics: false, remote: false })
+    expect((await service.generate()).track.mediaType).toBe('audio/mpeg')
   })
 })

@@ -1,0 +1,40 @@
+---
+title: Forge
+sidebar_position: 8
+---
+
+`@dsh-ai-providers/forge` draws pictures on a [Stable Diffusion WebUI Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) server you run yourself, through the A1111 web API that Forge serves (start it with `--api`). AUTOMATIC1111's WebUI serves the same API and works the same way. It offers image generation behind the same `ctx.imageGeneration` service as the other providers, and a model control that unloads the server's checkpoint.
+
+## Configure a connection
+
+Open **Settings > Providers > Forge connections**. The default connection is `http://localhost:7860` with no credential. Set a credential reference only when the server is behind a proxy that asks for a bearer token.
+
+## What a request is drawn with
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Checkpoint | empty | The checkpoint by its title or file name as the server lists it. Empty keeps the one the server has loaded. A name the server does not list is refused with the list. |
+| Image size | `1024x1024` | `WIDTHxHEIGHT` when a request gives none. |
+| Steps | 25 | Sampling steps when a request gives none. |
+| CFG scale | 6 | How closely the picture follows the prompt. |
+| Sampler, Scheduler | empty | Names the server lists, such as `Euler a` and `Karras`; empty leaves them to the server. |
+| Second pass scale, steps, denoise, upscaler | 1.5, 0, 0.45, `Latent` | Used when a request asks for more detail (`highRes`): the picture is drawn again larger. 0 steps takes as many as the first pass. |
+| Mask blur | 4 | How far a masked change blends into what it keeps, in pixels. |
+| Free after | `never` | `each` unloads the checkpoint after every picture. |
+| Timeout | 10 minutes | The longest one picture may take. |
+
+A request can give a prompt, a negative prompt, `size`, `steps`, `seed` and `count` (up to four, drawn as one batch); `extra` takes `sampler`, `scheduler` and `cfg_scale`. Any other `extra` key is refused, and so are `regions` and workflow documents: Forge has no workflows, and `capabilities().workflows` is absent. References are not used.
+
+## Changing a picture
+
+A request with `edit` draws over the picture it brings (`img2img`) at its `strength` (default 0.6). With a `mask`, only the white part is drawn again (inpainting, filled from the original picture). `capabilities().edit` is `inpaint`.
+
+## Memory
+
+The model control registered under `forge` reports whether the server is drawing and the graphics memory in use, and its unload takes the checkpoint out of memory; the next picture loads it again. A request the caller gives up on is interrupted on the server.
+
+## Limits
+
+- No workflows, parts of a picture or kept faces.
+- Progress is not reported while a picture is drawn.
+- The settings form is generated from the configuration; there is no connection test button yet.

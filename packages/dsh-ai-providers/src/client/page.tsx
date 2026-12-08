@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, useState, typ
 import css from './page.module.css'
 
 /** Every provider panel a page may render, so one section can own all of their slots. */
-export type ProviderPanel = 'ai.provider.connection' | 'ai.provider.llm' | 'ai.provider.embedding' | 'ai.provider.rerank' | 'ai.provider.tts' | 'ai.provider.stt' | 'ai.provider.image' | 'ai.provider.decision'
+export type ProviderPanel = 'ai.provider.connection' | 'ai.provider.llm' | 'ai.provider.embedding' | 'ai.provider.rerank' | 'ai.provider.tts' | 'ai.provider.stt' | 'ai.provider.image' | 'ai.provider.decision' | 'ai.provider.music'
 
 /** What the settings section's renderer hands to the section, and to every page inside it. */
 export type SectionProps = PropsRuntime<'settings.section'> & PropsRenderSlots<ProviderPanel> & PropsLocale<'ai.providers'>

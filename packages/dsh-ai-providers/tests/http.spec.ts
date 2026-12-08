@@ -15,6 +15,7 @@ let ranker: FakeRerank
 let decider: FakeDecision
 let reranking: string
 let deciding: string
+let composing = ''
 let selected: string
 let speaking: string
 let listening: string
@@ -33,7 +34,7 @@ beforeEach(() => {
   drawing = ''
   services = new AiServices(ctx, registry, {
     embedding: { get: () => selected }, rerank: { get: () => reranking },
-    tts: { get: () => speaking }, stt: { get: () => listening }, image: { get: () => drawing }, decision: { get: () => deciding }, holdSeconds: { get: () => 300 },
+    tts: { get: () => speaking }, stt: { get: () => listening }, image: { get: () => drawing }, decision: { get: () => deciding }, music: { get: () => composing }, holdSeconds: { get: () => 300 },
   } as never)
   service = new FakeEmbedding()
   ranker = new FakeRerank()
@@ -108,6 +109,7 @@ describe('the API', () => {
       { capability: 'stt', providers: [], available: false },
       { capability: 'image', providers: [], available: false },
       { capability: 'decision', providers: [{ id: 'decides', label: 'DECIDES', configEntryId: 'ai-decides' }], selected: 'decides', available: true },
+      { capability: 'music', providers: [], available: false },
     ] })
     registry.register({ ...providerOf('tuned', service), requestOptions: { embedding: [{ key: 'dimensions', type: 'integer', label: 'Dimensions', min: 1, atStart: true }] } })
     const listed = ((await call('GET', '/capabilities')).body as { capabilities: { providers: { id: string; requestOptions?: unknown }[] }[] }).capabilities[0]!.providers

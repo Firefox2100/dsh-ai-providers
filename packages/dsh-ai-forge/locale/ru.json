@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Forge",
+    "description": "Создаёт изображения на сервере Stable Diffusion WebUI Forge, изменяет их и выгружает чекпойнт по запросу."
+  }
+}

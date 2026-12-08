@@ -3,6 +3,7 @@ import { AiError } from '@dsh-ai-providers/core'
 import { GoogleImageService } from '../src/image.ts'
 import { GoogleTtsService } from '../src/tts.ts'
 import { GoogleSttService } from '../src/stt.ts'
+import { GoogleMusicService } from '../src/music.ts'
 
 const field=<T>(value:T)=>({get:()=>value})
 const connection=()=>({baseUrl:'https://generativelanguage.googleapis.com/v1beta',apiKeyRef:'KEY'})
@@ -78,5 +79,40 @@ describe('Google transcription',()=>{
     const missing=new GoogleSttService({provider:'google',config:{sttModel:field('model'),sttPrompt:field(''),mediaTimeoutMs:field(1000)},connection,credentials,fetch:(async()=>answer([])) as never})
     await expect(missing.transcribe({audio:new Uint8Array([1]),language:'auto'},new AbortController().signal)).rejects.toMatchObject({code:'unavailable'})
     expect(fetch).not.toHaveBeenCalled()
+  })
+})
+
+describe('Google music generation',()=>{
+  const settings=(model:string)=>({musicModel:field(model),mediaTimeoutMs:field(1000)})
+  const mp3=Buffer.from([0x49,0x44,0x33,4,0,0]).toString('base64')
+  const make=(model:string,onBody:(body:any)=>void=()=>{},content:unknown[]=[{type:'audio',data:mp3}])=>new GoogleMusicService({provider:'google',config:settings(model),connection,credentials,fetch:(async(_url:string,init:RequestInit)=>{onBody(JSON.parse(String(init.body)));return answer(content)}) as never})
+  it('asks for an instrumental piece and reads the audio type from its bytes',async()=>{let body:any
+    const result=await make('lyria-3.5',value=>{body=value}).generate('slow strings',{seconds:60,bpm:70,key:'D minor'})
+    expect(body).toMatchObject({model:'lyria-3.5',store:false})
+    expect(body.input).toContain('slow strings');expect(body.input).toContain('about 60 seconds');expect(body.input).toContain('70 BPM');expect(body.input).toContain('D minor');expect(body.input).toContain('Instrumental only, no vocals.')
+    expect(result.track.mediaType).toBe('audio/mpeg');expect(result.model).toBe('lyria-3.5');expect(result.track.seconds).toBeUndefined()
+  })
+  it('makes a clip of thirty seconds and says so, without asking for a length',async()=>{let body:any
+    const service=make('lyria-3-clip-preview',value=>{body=value})
+    const result=await service.generate('a theme',{seconds:90})
+    expect(body.input).not.toMatch(/seconds long/);expect(result.track.seconds).toBe(30)
+    expect(service.capabilities()).toMatchObject({seconds:{min:30,max:30},remote:true,lyrics:true,seed:false})
+    expect(make('lyria-3.5').capabilities().seconds.max).toBeGreaterThan(30)
+  })
+  it('passes lyrics instead of the instrumental line and keeps a WAV answer as WAV',async()=>{let body:any
+    const wav=Buffer.from('RIFFxxxxWAVE').toString('base64')
+    const result=await make('lyria-3.5',value=>{body=value},[{type:'audio',data:wav,mime_type:'audio/wav'}]).generate('a ballad',{lyrics:'[Verse] hello'})
+    expect(body.input).toContain('[Verse] hello');expect(body.input).not.toContain('Instrumental only')
+    expect(result.track.mediaType).toBe('audio/wav')
+  })
+  it('rejects bad requests before contacting Google and bad answers after',async()=>{const fetch=vi.fn()
+    const service=new GoogleMusicService({provider:'google',config:settings('lyria-3.5'),connection,credentials,fetch:fetch as never})
+    await expect(service.generate(' ')).rejects.toMatchObject({code:'invalid-input'})
+    await expect(service.generate('x',{extra:{vendor:1}})).rejects.toThrow(/take: vendor$/)
+    const controller=new AbortController();controller.abort();await expect(service.generate('x',{signal:controller.signal})).rejects.toMatchObject({code:'cancelled'})
+    expect(fetch).not.toHaveBeenCalled()
+    await expect(new GoogleMusicService({provider:'google',config:settings(' '),connection,credentials,fetch:fetch as never}).generate('x')).rejects.toMatchObject({code:'not-configured'})
+    await expect(make('lyria-3.5',()=>{},[{type:'text',text:'no audio'}]).generate('x')).rejects.toMatchObject({code:'unavailable'})
+    await expect(make('lyria-3.5',()=>{},[{type:'audio',data:'%%%'}]).generate('x')).rejects.toBeInstanceOf(AiError)
   })
 })

@@ -66,7 +66,7 @@ export interface CredentialWrite {
 /** `POST /ai-api/probe?capability=<capability>`: whether the configured service works, as the user would see it. */
 export type ProbeResult =
   | { ok: true; provider: string; model: string; milliseconds: number; /** For embedding: how many dimensions its vectors have. */ dimensions?: number }
-  | { ok: false; code: AiErrorCode | 'internal'; message: string; messageKey?: 'noProvider' | 'oddRanking' | 'emptyAudio' | 'emptyImage' | 'oddDecision'; values?: Record<string, string | number> }
+  | { ok: false; code: AiErrorCode | 'internal'; message: string; messageKey?: 'noProvider' | 'oddRanking' | 'emptyAudio' | 'emptyImage' | 'emptyMusic' | 'oddDecision'; values?: Record<string, string | number> }
 
 /** The paths of the API. */
 /** One route of a provider's language models as the settings UI shows it. */

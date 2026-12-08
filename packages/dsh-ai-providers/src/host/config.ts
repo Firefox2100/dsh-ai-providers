@@ -17,6 +17,8 @@ export interface Config {
   image: Volatile<string>
   /** The id of the provider that supplies decisions; empty for none. */
   decision: Volatile<string>
+  /** The id of the provider that supplies music generation; empty for none. */
+  music: Volatile<string>
   /** How long a vector prepared with `prefetch` waits to be retrieved before it is dropped, in seconds. */
   holdSeconds: Volatile<number>
   /** The shared resources and how many calls each serves at once; calls beyond that wait their turn, people's before background work. Empty limits nothing. */
@@ -56,6 +58,7 @@ export const Config = z.object({
   stt: z.string().default('').volatile(),
   image: z.string().default('').volatile(),
   decision: z.string().default('').volatile(),
+  music: z.string().default('').volatile(),
   holdSeconds: z.natural().default(300).volatile(),
   limits: z.array(z.object({
     id: z.string().required(),

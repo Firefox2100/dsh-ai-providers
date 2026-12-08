@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Forge",
+    "description": "Stable Diffusion WebUI Forge サーバーで画像を生成・変更し、求めに応じてチェックポイントをアンロードします。"
+  }
+}

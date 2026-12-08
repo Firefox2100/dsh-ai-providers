@@ -6,7 +6,7 @@ import type {} from '@dsh-ai-providers/core'
 import { expect } from 'vitest'
 
 /** The capabilities a provider can offer the runtime. `llm` is asked separately: it is served to DSH, not to consumers. */
-export type ContractCapability = 'embedding' | 'rerank' | 'tts' | 'stt' | 'image' | 'decision'
+export type ContractCapability = 'embedding' | 'rerank' | 'tts' | 'stt' | 'image' | 'music' | 'decision'
 
 /** What every provider plugin owes the runtime, written once so each vendor test states only its own facts. */
 export interface ProviderContract {

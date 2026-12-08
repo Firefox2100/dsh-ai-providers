@@ -22,6 +22,10 @@ Open **Settings > Providers > ComfyUI connections**. The default connection is `
 | Parameters | `{}` | Values for the workflow's parameters, such as `steps`, `cfg`, `sampler`. |
 | Free after | `never` | `each` asks the server to unload its models after every picture. |
 | Timeout | 10 minutes | The longest one picture may take. |
+| Keep faces | `off` | `pulid` keeps each person's face from a reference picture (below). |
+| Face strength | 0.4 | How strongly a kept face is applied, from 0 to 5. |
+| Face method | `style` | `fidelity`, `style` or `neutral`: closer to the reference, closer to the prompt's style, or between. |
+| Face device | `CUDA` | Where the face detector runs: `CUDA` or `CPU`. |
 
 Three workflows are built in, written with ComfyUI's own nodes only:
 
@@ -69,7 +73,29 @@ The graph needs an output node, usually `PreviewImage`, which keeps its pictures
 
 A request can give `size`, `steps`, `seed` and a negative prompt. Anything else belongs to the workflow and goes in `extra` under the parameter's name; a name the workflow does not declare is refused. `extra.workflow` brings a whole workflow document for that one request.
 
-`capabilities()` says what the active workflow does with the options: whether it uses a negative prompt, a seed, a size, steps, and whether it takes reference images.
+`capabilities()` says what the active workflow does with the options: whether it uses a negative prompt, a seed, a size, steps, and whether it takes reference images. With a workflow that has one prompt node it also says `regions: 4`, and with Keep faces on, `identity: true`.
+
+## Parts of a picture and kept faces
+
+A request may give `regions`: up to four parts of the picture, each a prompt of its own and a box as fractions of the picture (`x`, `y`, `width`, `height`), optionally naming the references that show its person (`references: [0]`). The provider adds to the workflow one text encoding and one area condition (`ConditioningSetAreaPercentage`) per part and combines them with the whole picture's prompt, so each part is drawn from its own prompt. This needs only ComfyUI's own nodes. A part that names a reference the request does not have is refused.
+
+With Keep faces set to `pulid`, the faces of the references are kept with the [PuLID nodes](https://github.com/cubiq/PuLID_ComfyUI): the PuLID model file (`ip-adapter_pulid_*` in `models/pulid`), its EVA CLIP model (downloaded by the nodes on first use) and InsightFace's `antelopev2` must be installed, or the request is refused with what is missing. With parts, each part's first reference is applied inside that part only (an attention mask of its box); without parts, every reference is applied to the whole picture.
+
+PuLID's face model was trained on photographs. On an anime SDXL checkpoint (Illustrious) the usual strengths of 0.5 to 0.8 smear the whole picture with `fidelity` and `neutral`, and with `style` at 0.8. `style` at 0.4 kept the pictures clean, which is why it is the default. Even at that setting the faces did not make people's hair, eyes and clothes come out right more often than the parts alone. On a photographic checkpoint (Stable Diffusion XL base) `fidelity` at 0.8 kept the pictures clean and the faces realistic. In a comparison of eight scenes with two or three people, two pictures each, the parts alone drew the right number of people in 8 of 8 scenes and kept 33 of 60 described details on the right person; with kept faces it was 6 of 8 and 30 of 60. Kept faces are for keeping a person recognisable from picture to picture, not for getting a scene right.
+
+## Changing a picture
+
+A request may bring `edit`: a picture to draw over instead of an empty one, with a `strength` from just above 0 (almost unchanged) to 1 (drawn anew, default 0.6) and optionally a `mask` of the same size, white where the picture is drawn again. The provider puts the picture into the workflow before its sampler (`LoadImage`, `VAEEncode`, and with a mask `LoadImageMask` and `SetLatentNoiseMask`), so any workflow with one sampler that starts from an empty picture and one VAE decoder can change pictures; `capabilities().edit` is `inpaint` for such a workflow and absent otherwise. A workflow that cannot is refused with the reason.
+
+## Checking a workflow
+
+`checkWorkflow(document, values)` reads a workflow without drawing: its parameters with the choices the server has installed for each, and why the document or a value cannot be used. It also takes a graph exported with **Save (API format)**: the prompt, negative prompt, seed, size and model inputs of its one sampler are bound to slots, the other values become parameters with the export's values as defaults, and what was bound is listed in `notes` for you to check before saving the document it returns.
+
+## Music
+
+The same connection can make music: **Music connection** (default: the image connection's id, `comfyui`), **Music model** (the ACE-Step diffusion file; empty picks one that is installed), **Music workflow** (`ace-step` built in, or `custom` with a workflow file) and **Music parameters**. The built-in `ace-step` workflow needs ACE-Step 1.5's model file, its two text encoders and its VAE, and ComfyUI's ACE-Step nodes. Its parameters: steps (8), shift (3), sampler (`euler`), scheduler (`simple`), text-stage guidance (2), temperature (0.85) and `audioCodes` (true: the language stage plans the piece first, which makes it better and takes most of the time; `false` skips it).
+
+A custom music workflow uses the slots `prompt` (the style), `lyrics` (`[Instrumental]` when a request gives none), `seed`, `seconds`, `bpm` and `keyscale`, and must end in an audio node such as `SaveAudioMP3`. A request may ask for 10 to 240 seconds. The service reports a connection to a loopback, private, Tailscale or `.local` address as not remote and any other address as remote. One piece takes about 40 seconds for 60 seconds of music on a recent GPU and holds about 11 GB while it runs; Free after `each` hands the memory back.
 
 ## Memory
 
@@ -79,5 +105,5 @@ The provider registers a model control under its own id, `comfyui`. It reports w
 
 - Progress is read by polling the server, not over its WebSocket.
 - A call returns at most four pictures, one after another.
-- Video and audio outputs are not supported.
+- Video outputs are not supported; audio is read only from the `audio` outputs of nodes such as `SaveAudioMP3`.
 - The settings form is generated from the configuration; there is no connection test button yet.

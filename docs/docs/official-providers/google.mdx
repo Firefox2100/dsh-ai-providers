@@ -24,6 +24,10 @@ DSH's query and document roles become `RETRIEVAL_QUERY` and `RETRIEVAL_DOCUMENT`
 
 Image generation and reference-guided editing use the native Interactions API. A request produces one image and may include up to 14 references. DSH pixel dimensions become the nearest aspect ratio the API accepts (1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 and the extreme 1:4 to 8:1 ratios); the media type of the picture is read from its bytes, since the API's own default is JPEG; `aspectRatio` and `imageSize` expose Google's native controls directly. Google does not expose DSH's negative-prompt, seed, or step controls for this API; like the other providers, this one reports them as unavailable in its capabilities and leaves them out of the request. A provider option it does not know is refused.
 
+## Music
+
+Music generation uses Lyria through the native Interactions API and asks for instrumental music unless the caller passes lyrics. The model is set with `musicModel` (default `lyria-3.5`, which makes a full piece of about two minutes; `lyria-3-clip-preview` always makes 30 seconds). Lyria has no length, tempo, key or seed parameters: the provider puts the requested length (for the full-length model), tempo, key and lyrics into the prompt, so the length of a piece is a request and not a guarantee, and a fixed seed is reported as unavailable. A clip model's capabilities say 30 seconds; the full-length model's say 30 to 180. The audio comes back as MP3 and its type is read from its bytes. Google marks every piece with an imperceptible SynthID watermark, and the service refuses prompts for a named artist's voice or for copyrighted lyrics. The service is remote, so a consumer need not wait for a local GPU to be free before asking. Google lists the full-length model at $0.08 a piece on the paid tier; check the current price before relying on it.
+
 ## Speech
 
 Speech synthesis uses Gemini TTS through the native Interactions API. The request can select a prebuilt or custom voice, describe the speaking style, and choose the supported audio format and sample rate. The provider also lists voices through Google's native voices endpoint.

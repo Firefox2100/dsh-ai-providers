@@ -60,7 +60,7 @@ for (const { folder, name } of releasePackages) {
 
 await access(resolve(root, 'LICENSE'))
 
-const bundleFolders = ['dsh-ai-all', 'dsh-ai-providers', 'dsh-ai-openai', 'dsh-ai-anthropic', 'dsh-ai-jina', 'dsh-ai-localai', 'dsh-ai-ollama', 'dsh-ai-cohere', 'dsh-ai-dashscope', 'dsh-ai-comfyui', 'dsh-ai-google', 'dsh-ai-typesafe']
+const bundleFolders = ['dsh-ai-all', 'dsh-ai-providers', 'dsh-ai-openai', 'dsh-ai-anthropic', 'dsh-ai-jina', 'dsh-ai-localai', 'dsh-ai-ollama', 'dsh-ai-cohere', 'dsh-ai-dashscope', 'dsh-ai-comfyui', 'dsh-ai-forge', 'dsh-ai-google', 'dsh-ai-typesafe']
 const bundleLocales = ['en', 'zh', 'ja', 'es', 'fr', 'de', 'ru', 'pt']
 for (const folder of bundleFolders) {
   const directory = resolve(root, 'packages', folder)
@@ -89,6 +89,7 @@ const standaloneBundles = [
   ['dsh-ai-cohere', '@dsh-ai-providers/cohere', 'ai-cohere'],
   ['dsh-ai-dashscope', '@dsh-ai-providers/dashscope', 'ai-dashscope'],
   ['dsh-ai-comfyui', '@dsh-ai-providers/comfyui', 'ai-comfyui'],
+  ['dsh-ai-forge', '@dsh-ai-providers/forge', 'ai-forge'],
   ['dsh-ai-google', '@dsh-ai-providers/google', 'ai-google'],
   ['dsh-ai-typesafe', '@dsh-ai-providers/typesafe', 'ai-typesafe'],
 ]

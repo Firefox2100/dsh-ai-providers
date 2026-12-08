@@ -10,7 +10,7 @@ describe('the provider', () => {
       id: 'google',
       label: 'Google AI',
       configEntryId: 'ai-google',
-      capabilities: ['embedding','image','tts','stt'],
+      capabilities: ['embedding','image','tts','music','stt'],
       llm: true,
     })
   })

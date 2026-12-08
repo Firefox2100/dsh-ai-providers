@@ -172,8 +172,8 @@ export function createApiHandler(deps: ApiDeps): (req: ApiRequest, res: ApiReply
     [AI_API_ROUTES.probe]: {
       POST: async (_req, res, url) => {
         const capability = url.searchParams.get('capability')
-        if (capability !== 'embedding' && capability !== 'rerank' && capability !== 'tts' && capability !== 'stt' && capability !== 'image' && capability !== 'decision') throw new HttpError(400, 'unknown capability')
-        send(res, 200, capability === 'embedding' ? await probeEmbedding(services, registry) : capability === 'rerank' ? await probeRerank(services, registry) : capability === 'tts' ? await probeTts(services, registry) : capability === 'stt' ? await probeStt(services, registry) : capability === 'image' ? await probeImage(services, registry) : await probeDecision(services, registry))
+        if (capability !== 'embedding' && capability !== 'rerank' && capability !== 'tts' && capability !== 'stt' && capability !== 'image' && capability !== 'decision' && capability !== 'music') throw new HttpError(400, 'unknown capability')
+        send(res, 200, capability === 'embedding' ? await probeEmbedding(services, registry) : capability === 'rerank' ? await probeRerank(services, registry) : capability === 'tts' ? await probeTts(services, registry) : capability === 'stt' ? await probeStt(services, registry) : capability === 'image' ? await probeImage(services, registry) : capability === 'music' ? await probeMusic(services, registry) : await probeDecision(services, registry))
       },
     },
   }
@@ -319,6 +319,22 @@ export async function probeImage(services: AiServices, registry: AiProviders): P
     const answer = await service.generate('A small red circle centered on a plain white background.')
     const image = answer.images[0]
     if (image === undefined || image.data.size === 0) return { ok: false, code: 'unavailable', message: `${service.provider} returned no image data`, messageKey: 'emptyImage', values: { provider: service.provider } }
+    return { ok: true, provider: service.provider, model: answer.model, milliseconds: Math.round(performance.now() - started) }
+  } catch (error) {
+    if (error instanceof AiError) return { ok: false, code: error.code, message: error.message }
+    return { ok: false, code: 'internal', message: error instanceof Error ? error.message : String(error) }
+  }
+}
+
+export async function probeMusic(services: AiServices, registry: AiProviders): Promise<ProbeResult> {
+  const id = services.selected('music')
+  const factory = id === '' ? undefined : registry.get(id)?.capabilities.music
+  if (factory === undefined) return { ok: false, code: 'not-configured', message: 'no music generation provider is selected, or the selected one is not loaded', messageKey: 'noProvider' }
+  const started = performance.now()
+  try {
+    const service = factory()
+    const answer = await service.generate('Calm acoustic guitar, slow, instrumental.', { seconds: service.capabilities().seconds.min })
+    if (answer.track.data.size === 0) return { ok: false, code: 'unavailable', message: `${service.provider} returned no music data`, messageKey: 'emptyMusic', values: { provider: service.provider } }
     return { ok: true, provider: service.provider, model: answer.model, milliseconds: Math.round(performance.now() - started) }
   } catch (error) {
     if (error instanceof AiError) return { ok: false, code: error.code, message: error.message }

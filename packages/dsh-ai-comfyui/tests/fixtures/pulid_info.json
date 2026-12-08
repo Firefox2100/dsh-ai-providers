@@ -1,0 +1,108 @@
+{
+ "PulidModelLoader": {
+  "input": {
+   "required": {
+    "pulid_file": [
+     [
+      "ip-adapter_pulid_sdxl_fp16.safetensors"
+     ]
+    ]
+   }
+  },
+  "output": [
+   "PULID"
+  ],
+  "output_node": false
+ },
+ "PulidEvaClipLoader": {
+  "input": {
+   "required": {}
+  },
+  "output": [
+   "EVA_CLIP"
+  ],
+  "output_node": false
+ },
+ "PulidInsightFaceLoader": {
+  "input": {
+   "required": {
+    "provider": [
+     [
+      "CPU",
+      "CUDA",
+      "ROCM",
+      "CoreML"
+     ]
+    ]
+   }
+  },
+  "output": [
+   "FACEANALYSIS"
+  ],
+  "output_node": false
+ },
+ "ApplyPulid": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL"
+    ],
+    "pulid": [
+     "PULID"
+    ],
+    "eva_clip": [
+     "EVA_CLIP"
+    ],
+    "face_analysis": [
+     "FACEANALYSIS"
+    ],
+    "image": [
+     "IMAGE"
+    ],
+    "method": [
+     [
+      "fidelity",
+      "style",
+      "neutral"
+     ]
+    ],
+    "weight": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": -1.0,
+      "max": 5.0,
+      "step": 0.05
+     }
+    ],
+    "start_at": [
+     "FLOAT",
+     {
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001
+     }
+    ],
+    "end_at": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001
+     }
+    ]
+   },
+   "optional": {
+    "attn_mask": [
+     "MASK"
+    ]
+   }
+  },
+  "output": [
+   "MODEL"
+  ],
+  "output_node": false
+ }
+}

@@ -34,6 +34,16 @@ Language models use LocalAI's OpenAI-compatible `POST /chat/completions` stream.
 
 Use `sampling.body` for LocalAI-native or backend-specific options such as constrained grammar and backend sampler controls. Route values apply first and model values override them.
 
+### Reasoning levels
+
+A model's reasoning levels are request fields that are sent as they are written. Which fields select a level depends on the model's chat template, not on LocalAI. Many templates take `reasoning_effort`, with `none` for no thinking. Some refuse `none` and answer with a 500 error naming the efforts they accept (Qwen 4 takes `xhigh`, `high`, `low` and `off`). Their `off` can also clash with the `enable_thinking` LocalAI sends by default. For such a model, switch thinking off through LocalAI itself:
+
+```json
+{ "metadata": { "enable_thinking": "false" } }
+```
+
+`{ "chat_template_kwargs": { "enable_thinking": false } }` works on templates that read the flag. To check a level, send one request with its fields: when thinking is on, the answer carries a `reasoning` field beside `content`.
+
 ### Model administration
 
 LocalAI routes support the optional model administration API exposed as `ctx.aiModels`: status uses `GET /backend/monitor`, loading uses `POST /backend/load`, and unloading uses `POST /backend/shutdown`, all relative to the configured `/v1` base URL. Status reports LocalAI's backend state and, when supplied, its memory use in bytes. A model that is not loaded is reported as `uninitialized` (LocalAI answers its monitor request with a 500 error that says so), and unloading one is treated as done (LocalAI answers with a 404). Some backends, llama.cpp among them, cannot report their status at all: the request then fails, and a caller that wants the model gone should unload it anyway.

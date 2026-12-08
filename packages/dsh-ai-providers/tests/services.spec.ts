@@ -6,11 +6,11 @@ import { FakeDecision, FakeEmbedding, FakeRerank, FakeStt, FakeTts, providerOf, 
 let ctx: Context
 const tracing = { enabled: false }
 const trace = { traceEnabled: { get: () => tracing.enabled }, traceSink: { get: () => 'jsonl' }, traceCapture: { get: () => 'summary' }, traceSummaryChars: { get: () => 500 }, traceDirectory: { get: () => '' }, traceWire: { get: () => false }, traceRedact: { get: () => [] }, langfuseHost: { get: () => 'http://localhost:3000' }, langfuseEnvironment: { get: () => '' }, langfusePublicKeyRef: { get: () => 'AI_PROVIDERS_LANGFUSE_PUBLIC_KEY' }, langfuseSecretKeyRef: { get: () => 'AI_PROVIDERS_LANGFUSE_SECRET_KEY' } }
-let selection: Record<'embedding' | 'rerank' | 'tts' | 'stt' | 'image' | 'decision', string>
+let selection: Record<'embedding' | 'rerank' | 'tts' | 'stt' | 'image' | 'decision' | 'music', string>
 const config = (embedding: string, rerank = '', tts = '', stt = '', decision = '') => {
-  selection = { embedding, rerank, tts, stt, image: '', decision }
+  selection = { embedding, rerank, tts, stt, image: '', decision, music: '' }
   const field = (key: keyof typeof selection) => ({ get: () => selection[key] })
-  return { embedding: field('embedding'), rerank: field('rerank'), tts: field('tts'), stt: field('stt'), image: field('image'), decision: field('decision'), holdSeconds: { get: () => 300 }, limits: { get: () => [] }, maxWaitSeconds: { get: () => 0 }, maxHoldSeconds: { get: () => 0 }, ...trace }
+  return { embedding: field('embedding'), rerank: field('rerank'), tts: field('tts'), stt: field('stt'), image: field('image'), decision: field('decision'), music: field('music'), holdSeconds: { get: () => 300 }, limits: { get: () => [] }, maxWaitSeconds: { get: () => 0 }, maxHoldSeconds: { get: () => 0 }, ...trace }
 }
 
 beforeEach(() => { ctx = new Context(); tracing.enabled = false })

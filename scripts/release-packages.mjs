@@ -11,6 +11,7 @@ export const releasePackages = [
   { folder: 'dsh-ai-cohere', name: '@dsh-ai-providers/cohere', output: 'cohere' },
   { folder: 'dsh-ai-dashscope', name: '@dsh-ai-providers/dashscope', output: 'dashscope' },
   { folder: 'dsh-ai-comfyui', name: '@dsh-ai-providers/comfyui', output: 'comfyui' },
+  { folder: 'dsh-ai-forge', name: '@dsh-ai-providers/forge', output: 'forge' },
   { folder: 'dsh-ai-google', name: '@dsh-ai-providers/google', output: 'google' },
   { folder: 'dsh-ai-jina', name: '@dsh-ai-providers/jina', output: 'jina' },
   { folder: 'dsh-ai-typesafe', name: '@dsh-ai-providers/typesafe', output: 'typesafe' },

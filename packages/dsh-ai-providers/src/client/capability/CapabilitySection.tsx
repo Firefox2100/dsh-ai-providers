@@ -10,7 +10,7 @@ import type { CapabilityLocaleKey } from './locales.ts'
 function probeMessage(t: (key: CapabilityLocaleKey, values?: Record<string, string | number>) => string, result: Extract<ProbeResult, { ok: false }>): string {
   if (result.messageKey === undefined) return result.message
   const key = {
-    noProvider: 'probeNoProvider', oddRanking: 'probeOddRanking', emptyAudio: 'probeEmptyAudio', emptyImage: 'probeEmptyImage', oddDecision: 'probeOddDecision',
+    noProvider: 'probeNoProvider', oddRanking: 'probeOddRanking', emptyAudio: 'probeEmptyAudio', emptyImage: 'probeEmptyImage', emptyMusic: 'probeEmptyMusic', oddDecision: 'probeOddDecision',
   }[result.messageKey] as CapabilityLocaleKey
   return t(key, result.values)
 }
@@ -19,7 +19,7 @@ function probeMessage(t: (key: CapabilityLocaleKey, values?: Record<string, stri
 export type CapabilitySectionProps =
   PropsRuntime<'settings.section'>
   & PropsLocale<'ai.embedding'>
-  & PropsRenderSlots<'ai.provider.embedding' | 'ai.provider.rerank' | 'ai.provider.tts' | 'ai.provider.stt' | 'ai.provider.image' | 'ai.provider.decision'>
+  & PropsRenderSlots<'ai.provider.embedding' | 'ai.provider.rerank' | 'ai.provider.tts' | 'ai.provider.stt' | 'ai.provider.image' | 'ai.provider.decision' | 'ai.provider.music'>
   & InjectFace<CapabilityFace>
 
 /** The tab of a capability, shown for the one it is registered for. */
