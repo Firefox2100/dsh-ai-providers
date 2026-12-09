@@ -4,6 +4,8 @@ lib/
 coverage/
 .pnpm-store/
 .env
+.idea/
+.vscode/
 **/.impeccable/
 **/DESIGN.md
 **/PRODUCT.md

@@ -1,6 +1,6 @@
 {
   "name": "@dsh-ai-providers/forge",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Stable Diffusion WebUI Forge provider for DSH image generation: draws from text, changes a picture whole or where a mask says, and can unload its checkpoint.",
   "author": {
     "name": "Firefox2100",
@@ -62,7 +62,7 @@
   "license": "GPL-3.0-only",
   "peerDependencies": {
     "@deepseek-ai/schemastery": "^3.18.5",
-    "@dsh-ai-providers/core": "workspace:0.9.0"
+    "@dsh-ai-providers/core": "workspace:0.9.1"
   },
   "devDependencies": {
     "@dsh-ai-providers/testkit": "workspace:0.0.0",
@@ -75,6 +75,6 @@
     "vitest": "^4.1.8"
   },
   "dependencies": {
-    "@dsh-ai-providers/runtime": "workspace:0.9.0"
+    "@dsh-ai-providers/runtime": "workspace:0.9.1"
   }
 }
