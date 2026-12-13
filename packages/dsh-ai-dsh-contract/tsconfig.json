@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2024"
+    ],
+    "types": [
+      "node"
+    ],
+    "noEmit": true,
+    "paths": {
+      "@dsh-ai-providers/core": [
+        "../dsh-ai-core/src/index.ts"
+      ],
+      "@dsh-ai-providers/core/slots": [
+        "../dsh-ai-core/src/slots.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

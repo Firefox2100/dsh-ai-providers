@@ -7,7 +7,7 @@ sidebar_position: 5
 
 ## 完成录音
 
-所选 API 服务为 `ctx.apiSpeechToText`。DSH 的 `speechToText` 注册表启用时，本插件也会向其中注册该服务。若要通过 DSH 语音输入使用它，请保留该注册表，并选择 API 提供方而不是内置的 SenseVoice 提供方。DSH 的默认转录提供方只能选择其中一个。
+所选 API 服务为 `ctx.apiSpeechToText`。DSH 的 `speechToText` 注册表启用时，本插件也会向其中注册该服务。若要通过 DSH 语音输入使用它，请保留该注册表，并选择 API 提供方而不是内置的 SenseVoice 提供方。DSH 的默认转录提供方只能选择其中一个。DSH 要求每个提供方都接受语言提示 `auto`，因此即使服务本身未列出，注册的提供方也会包含它。安装了 DSH 的语音软件包时，失败会以其分类失败类型报告：提供方无法接受的输入为 `invalid-audio`，被拒绝为 `service-error`，其余为 `service-unavailable`。
 
 ```ts
 const transcript = await ctx.apiSpeechToText.transcribe(

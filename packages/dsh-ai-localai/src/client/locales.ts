@@ -1,4 +1,4 @@
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 type ProviderLocaleId = 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt'
 
@@ -11,7 +11,7 @@ type Key =
   | 'requestBody' | 'requestBodyHint' | 'timeoutMs' | 'llmRoutes' | 'llmRoutesHint' | 'llmIdleTimeoutMs'
   | 'overridden' | 'reset' | 'invalidNumber' | 'save' | 'saving' | 'saveFailed' | 'readOnly' | 'unavailable'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' { interface LocaleNamespaceMap { 'ai.localai': Key } }
+declare module '@deepseek-ai/dsh-client-ui-slots/client' { interface LocaleNamespaceMap { 'ai.localai': Key } }
 
 export const dictionaries: Record<ProviderLocaleId, Record<Key, string>> = {
   en: {

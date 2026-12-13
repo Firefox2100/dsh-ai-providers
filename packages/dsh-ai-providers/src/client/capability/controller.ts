@@ -1,7 +1,7 @@
 import { refreshOn } from '../subscriptions.ts'
 import type { Context } from '@deepseek-ai/cordis'
 import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots'
+import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
 import {
   SettingsFormModel,
   settingsTextField,
@@ -9,7 +9,7 @@ import {
   type SettingsFormActions,
   type SettingsFormScope,
   type SettingsFormShell,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { AI_API_PREFIX, AI_API_ROUTES, parseProviderSlotId, providerSlotName, type CapabilitiesPayload, type Capability, type ProbeResult } from '@dsh-ai-providers/core'
 import type {} from '@dsh-ai-providers/core/slots'
 

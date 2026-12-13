@@ -17,8 +17,8 @@ declare module '@deepseek-ai/cordis' {
     embeddings: CapabilityServices['embedding']
     /** The reranking service the profile has selected; exists only while a provider is selected and loaded. */
     rerankers: CapabilityServices['rerank']
-    /** The text-to-speech service the profile has selected; exists only while its provider is selected and loaded. */
-    textToSpeech: CapabilityServices['tts']
+    /** The API speech synthesizer the profile selected; DSH reserves `textToSpeech` for its provider registry. */
+    apiTextToSpeech: CapabilityServices['tts']
     /** The API speech recognizer the profile selected; DSH reserves `speechToText` for its provider registry. */
     apiSpeechToText: CapabilityServices['stt']
     /** Optional realtime transcription, separate from DSH's completed-recording provider contract. */

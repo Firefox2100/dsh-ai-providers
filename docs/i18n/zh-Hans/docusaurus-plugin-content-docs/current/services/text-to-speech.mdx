@@ -3,10 +3,10 @@ title: 文本转语音
 sidebar_position: 4
 ---
 
-所选 TTS 服务为 `ctx.textToSpeech`。它返回 `ReadableStream`，使用方无需等待完整响应即可开始播放或保存。
+所选 TTS 服务为 `ctx.apiTextToSpeech`。它返回 `ReadableStream`，使用方无需等待完整响应即可开始播放或保存。
 
 ```ts
-const speech = await ctx.textToSpeech.synthesize('欢迎登船。', {
+const speech = await ctx.apiTextToSpeech.synthesize('欢迎登船。', {
   voice: 'alloy',
   signal,
 })
@@ -37,7 +37,7 @@ const response = new Response(speech.audio, {
 返回流由调用方负责。用于播放时，应交给能在播放被替换或组件卸载时取消读取器的组件；用于持久化时，应将流输送到目标并等待完成，再把资源记录为可用。
 
 ```ts
-const {audio, mediaType, model} = await ctx.textToSpeech.synthesize(text, {
+const {audio, mediaType, model} = await ctx.apiTextToSpeech.synthesize(text, {
   priority: 'foreground',
   signal,
 })
@@ -52,3 +52,11 @@ await audio.pipeTo(destination, {signal})
 声音 ID 应视为不透明且属于特定提供方。保存声音时，应同时关联提供该声音的提供方与连接。`voices()` 返回条目时，可显示其 `name` 和 `description`，但提交稳定的 `id`。发现结果为空时，只需验证手动 ID 非空，再由提供方判断它是否存在。
 
 空合成文本为 `invalid-input`。若在请求前即可判断格式或指令不受支持，则为 `unsupported`；提供方拒绝则为 `rejected`。
+
+## DSH 朗读
+
+DSH 0.3 自带 `ctx.textToSpeech`，这是朗读功能使用的语音提供方注册表。本插件不占用这个名称：本页所述服务是 `ctx.apiTextToSpeech`。启用 DSH 的注册表后，所选提供方也会注册进去，朗读功能便可用它发声。
+
+DSH 的注册表只传输无文件头的 16 位单声道 PCM，且每次请求只由一个提供方发声，因此只有能以这种形式应答的提供方才会被提供。OpenAI 兼容提供方会请求 `pcm`（24 kHz，文本最多 4096 个字符）；其他提供方仍可通过 `ctx.apiTextToSpeech` 使用。注册时使用提供方自己的 id，DSH 的 `defaultProvider` 设置应填写它。无法列出声音的提供方只显示一个声音 `default`，并使用其自身配置中的声音。
+
+安装了 DSH 的语音软件包时，失败会以 DSH 自己的分类失败类型传递：提供方无法接受的输入为 `text-rejected`，被拒绝为 `service-error`，其余为 `service-unavailable`。若要用本提供方取代 DSH 自带的声音，请在配置文件补丁中禁用 `text-to-speech-deepseek` 条目。

@@ -10,7 +10,7 @@ import { ConcurrencyController } from './controller.ts'
 import { ConcurrencySection } from './ConcurrencySection.tsx'
 import { dictionaries, type ConcurrencyLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.concurrency': ConcurrencyLocaleKey
   }

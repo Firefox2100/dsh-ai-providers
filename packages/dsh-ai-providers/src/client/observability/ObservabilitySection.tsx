@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button, SettingsForm, SettingsSecretField, type SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, SettingsForm, SettingsSecretField, type SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { KeyName, ObservabilityFace } from './controller.ts'
 import type { ObservabilityLocaleKey } from './locales.ts'
 import css from './ObservabilitySection.module.css'

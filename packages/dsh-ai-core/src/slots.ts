@@ -1,4 +1,4 @@
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { Capability } from './capabilities.ts'
 
 /**
@@ -10,7 +10,7 @@ import type { Capability } from './capabilities.ts'
  * list), and its component. The tab lists the entries of its capability, lets the user pick one,
  * and renders the picked entry's component.
  */
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** A provider's reusable endpoint and credential configuration, shown in the shared Providers tab. */
     'ai.provider.connection': { kind: 'list'; scope: 'root'; owner: AiConnectionOwnerProps }

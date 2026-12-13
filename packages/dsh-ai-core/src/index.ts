@@ -7,7 +7,7 @@ export { describeLlmErrorBody, requestIdOf, retryAfterMsOf, configuredLlmModel, 
 export { AiService, type CallOptions, type RequestPriority, type ServiceIdentity } from './service.ts'
 export { EmbeddingService, type EmbedOptions, type EmbeddingInputType, type EmbeddingResult } from './embedding.ts'
 export { RerankService, type RerankedDocument, type RerankOptions, type RerankResult } from './rerank.ts'
-export { TtsService, type TtsOptions, type TtsResult, type TtsVoice } from './tts.ts'
+export { TtsService, type TtsOptions, type TtsPcm, type TtsResult, type TtsVoice } from './tts.ts'
 export { SttService, supportsStreamingStt, type SpeechInput, type SpeechProviderInfo, type StreamingSttService, type Transcript, type SttLiveEvent, type SttLiveOptions, type SttLiveSession } from './stt.ts'
 export { DecisionService, MAX_SCORE_LEVELS, validateDecisionRequest, type AnswerOf, type ChoiceAnswer, type ChoiceQuestion, type DecisionAnswers, type DecisionOptions, type DecisionQuestion, type DecisionQuestions, type DecisionResult, type DecisionState, type NoulAnswer, type NoulQuestion, type ScoreAnswer, type ScoreQuestion } from './decision.ts'
 export { BASIC_MUSIC_CAPABILITIES, MusicGenerationService, type GeneratedMusic, type MusicCapabilities, type MusicGenerationOptions, type MusicGenerationResult } from './music.ts'

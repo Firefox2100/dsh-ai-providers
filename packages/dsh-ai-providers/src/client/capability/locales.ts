@@ -1,4 +1,4 @@
-import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { Capability } from '@dsh-ai-providers/core'
 import type { Dictionaries } from '../i18n.ts'
 

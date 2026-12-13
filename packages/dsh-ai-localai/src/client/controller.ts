@@ -3,7 +3,7 @@ import {
   SettingsFormModel, settingsNumberField, settingsTextField,
   type SettingsFieldSpec, type SettingsFieldState, type SettingsFormActions,
   type SettingsFormScope, type SettingsFormShell,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { AI_API_PREFIX, AI_API_ROUTES, type CredentialsPayload } from '@dsh-ai-providers/core'
 import type { OpenAiConnectionConfig, OpenAiLlmRouteConfig } from '@dsh-ai-providers/openai-compatible/config'
 

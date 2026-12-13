@@ -11,7 +11,7 @@ import { TypeSafeCard } from './TypeSafeCard.tsx'
 import { TypeSafeConnections } from './TypeSafeConnections.tsx'
 import { dictionaries, type TypeSafeLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.typesafe': TypeSafeLocaleKey
   }

@@ -11,7 +11,7 @@ import { JinaCard, JinaEmbeddingCard } from './JinaCard.tsx'
 import { JinaConnections } from './JinaConnections.tsx'
 import { dictionaries, type JinaLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.jina': JinaLocaleKey
   }

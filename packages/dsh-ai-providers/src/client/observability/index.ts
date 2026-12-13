@@ -10,7 +10,7 @@ import { ObservabilityController } from './controller.ts'
 import { ObservabilitySection } from './ObservabilitySection.tsx'
 import { dictionaries, type ObservabilityLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.observability': ObservabilityLocaleKey
   }

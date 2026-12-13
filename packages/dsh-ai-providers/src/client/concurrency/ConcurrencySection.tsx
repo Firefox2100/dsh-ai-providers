@@ -1,5 +1,5 @@
-import { Button, Checkbox, SettingsForm, SettingsValueField, type SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, Checkbox, SettingsForm, SettingsValueField, type SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ConcurrencyFace } from './controller.ts'
 import type { ConcurrencyLocaleKey } from './locales.ts'
 import css from './ConcurrencySection.module.css'

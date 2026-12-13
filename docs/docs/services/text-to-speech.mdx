@@ -3,10 +3,10 @@ title: Text-to-speech
 sidebar_position: 4
 ---
 
-The selected TTS service is `ctx.textToSpeech`. It returns a `ReadableStream`, so consumers can start playback or persistence before the full response arrives.
+The selected TTS service is `ctx.apiTextToSpeech`. It returns a `ReadableStream`, so consumers can start playback or persistence before the full response arrives.
 
 ```ts
-const speech = await ctx.textToSpeech.synthesize('Welcome aboard.', {
+const speech = await ctx.apiTextToSpeech.synthesize('Welcome aboard.', {
   voice: 'alloy',
   signal,
 })
@@ -37,7 +37,7 @@ Synthesis calls `POST /audio/speech`. Voice discovery calls `GET /audio/voices`;
 The caller owns the returned stream. For playback, hand it to a component that cancels the reader when playback is replaced or the component unmounts. For persistence, pipe it to the destination and await completion before recording the asset as available.
 
 ```ts
-const {audio, mediaType, model} = await ctx.textToSpeech.synthesize(text, {
+const {audio, mediaType, model} = await ctx.apiTextToSpeech.synthesize(text, {
   priority: 'foreground',
   signal,
 })
@@ -52,3 +52,11 @@ Do not assume a file extension from the requested format alone. Use the returned
 Treat voice IDs as opaque and provider-specific. A stored voice should be associated with the provider and connection that supplied it. When `voices()` returns entries, show `name` and `description` when present but submit the stable `id`. When discovery returns an empty list, validate only that a manual ID is non-empty and let the provider decide whether it exists.
 
 An empty synthesis text is `invalid-input`. Unsupported formats or instructions are `unsupported` when they can be identified before the request; a provider refusal is `rejected`.
+
+## DSH read-aloud
+
+DSH 0.3 has its own `ctx.textToSpeech`, a registry of speech providers that read-aloud uses. This plugin does not take that name: the service described on this page is `ctx.apiTextToSpeech`. When DSH's registry is enabled, the selected provider is also registered into it, so read-aloud can speak with it.
+
+DSH's registry carries only headerless 16-bit mono PCM, and one provider speaks every request. A provider is therefore offered there only when it can answer in that form. The OpenAI-compatible provider asks for `pcm` (24 kHz, text up to 4096 characters); the others stay available through `ctx.apiTextToSpeech`. The registered id is the provider's own id, which is what DSH's `defaultProvider` setting must name. A provider that cannot list its voices appears with a single voice, `default`, and speaks the voice from its own configuration.
+
+Failures reach DSH as its own classified failures when DSH's speech packages are installed: input a provider cannot accept is `text-rejected`, a refusal is `service-error`, and anything else is `service-unavailable`. To use this provider instead of DSH's own voice, disable the `text-to-speech-deepseek` row in the profile patch.

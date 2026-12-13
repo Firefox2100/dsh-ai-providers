@@ -1,5 +1,5 @@
-import { SegmentedTabs, type SegmentedTab } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { SegmentedTabs, type SegmentedTab } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, useState, type CSSProperties } from 'react'
 import css from './page.module.css'
 
@@ -21,7 +21,7 @@ export interface PageRuntime {
 export interface FeaturePage {
   id: string
   label: () => string
-  render: (props: SectionProps) => JSX.Element
+  render: (props: SectionProps) => React.JSX.Element
   /** Present when the page talks to the host; started on mount and stopped on unmount. */
   runtime?: PageRuntime
 }
@@ -60,7 +60,7 @@ export function PageTabs(props: { pages: readonly FeaturePage[]; label: () => st
  * One page drawn in its panel. The panel owns the page's lifetime: its runtime starts when the panel mounts and stops when
  * it unmounts, so a page nobody opens never asks the host for anything.
  */
-function PagePanel(props: { page: FeaturePage; section: SectionProps }): JSX.Element {
+function PagePanel(props: { page: FeaturePage; section: SectionProps }): React.JSX.Element {
   const { page } = props
   const runtime = page.runtime
   useEffect(() => {
@@ -76,7 +76,7 @@ function PagePanel(props: { page: FeaturePage; section: SectionProps }): JSX.Ele
 }
 
 /** One selected page of a set, with its panel wired to the tab that names it. */
-export function pageBody(pages: readonly FeaturePage[], selected: string, props: SectionProps): JSX.Element {
+export function pageBody(pages: readonly FeaturePage[], selected: string, props: SectionProps): React.JSX.Element {
   const page = pages.find(candidate => candidate.id === selected) ?? pages[0]!
   return <PagePanel page={page} section={props} />
 }

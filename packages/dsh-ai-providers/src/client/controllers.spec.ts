@@ -1,5 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
-import type { SettingsFormScope, SettingsFormScopeSnapshot } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { SettingsFormScope, SettingsFormScopeSnapshot } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@deepseek-ai/dsh-client-store', () => ({
@@ -9,7 +9,7 @@ vi.mock('@deepseek-ai/dsh-client-store', () => ({
   },
 }))
 
-vi.mock('@deepseek-ai/dsh-client-ui-primitives', async () => {
+vi.mock('@deepseek-ai/dsh-client-ui-primitives/client', async () => {
   const { createSnapshotStore } = await import('@deepseek-ai/dsh-client-store')
   interface SecretSpec { field: string; write: (text: string) => Promise<boolean> }
   class SettingsFormModel<T extends object> {

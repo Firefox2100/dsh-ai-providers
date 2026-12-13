@@ -12,7 +12,7 @@ import { CapabilityController } from './controller.ts'
 import { capabilitySection } from './CapabilitySection.tsx'
 import { dictionariesOf, type CapabilityLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.embedding': CapabilityLocaleKey
     'ai.rerank': CapabilityLocaleKey

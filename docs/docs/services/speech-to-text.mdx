@@ -7,7 +7,7 @@ Speech-to-text has separate completed-recording and live-streaming interfaces.
 
 ## Completed recordings
 
-The selected API service is `ctx.apiSpeechToText`. It also registers with DSH's `speechToText` registry when that registry is enabled. To use it through DSH Voice Input, keep the registry enabled and select the API-backed provider instead of the built-in SenseVoice provider. Only one should be selected as DSH's default transcription provider.
+The selected API service is `ctx.apiSpeechToText`. It also registers with DSH's `speechToText` registry when that registry is enabled. To use it through DSH Voice Input, keep the registry enabled and select the API-backed provider instead of the built-in SenseVoice provider. Only one should be selected as DSH's default transcription provider. DSH requires every provider to accept the `auto` language hint, so the registered provider lists it even when the service does not. With DSH's speech package installed, failures are reported as its classified failures: input a provider cannot accept is `invalid-audio`, a refusal is `service-error`, and anything else is `service-unavailable`.
 
 ```ts
 const transcript = await ctx.apiSpeechToText.transcribe(

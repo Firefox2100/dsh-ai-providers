@@ -15,7 +15,8 @@ const requested = process.argv[2]
 if (requested !== undefined && !DSH_RELEASES.includes(requested)) throw new Error(`usage: check-dsh-compat.mjs [${DSH_RELEASES.join(' | ')}]`)
 const versions = requested === undefined ? DSH_RELEASES.filter(release => release !== DSH_DEVELOPMENT) : [requested]
 if (versions.length === 0) {
-  throw new Error(`nothing to check: DSH_RELEASES in scripts/dsh-compat.mjs lists only the development release ${DSH_DEVELOPMENT}; add another supported release there or name one on the command line`)
+  console.log(`Only the development release ${DSH_DEVELOPMENT} is supported, and the workspace already runs against it; there is no other release to check. Name a release on the command line to try one.`)
+  process.exit(0)
 }
 
 const pnpmCli = process.env.npm_execpath

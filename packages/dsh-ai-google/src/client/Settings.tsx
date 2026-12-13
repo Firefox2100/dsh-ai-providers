@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Button, SettingsForm, SettingsSecretField, SettingsValueField } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, SettingsForm, SettingsSecretField, SettingsValueField } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { GoogleLlmRouteConfig } from '../config.ts'
 import type { Face, State } from './controller.ts'
 import { formLabels } from './locales.ts'

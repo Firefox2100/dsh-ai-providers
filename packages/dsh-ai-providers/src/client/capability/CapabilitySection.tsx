@@ -1,5 +1,5 @@
-import { Button, SettingsForm } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, SettingsForm } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { providerSlotId, providerSlotName, type Capability, type ProbeResult } from '@dsh-ai-providers/core'
 import type {} from '@dsh-ai-providers/core/slots'
 import css from './CapabilitySection.module.css'
@@ -23,7 +23,7 @@ export type CapabilitySectionProps =
   & InjectFace<CapabilityFace>
 
 /** The tab of a capability, shown for the one it is registered for. */
-export function capabilitySection(capability: Capability): (props: CapabilitySectionProps) => JSX.Element {
+export function capabilitySection(capability: Capability): (props: CapabilitySectionProps) => React.JSX.Element {
   return function CapabilitySection(props) {
     return <Section {...props} capability={capability} />
   }

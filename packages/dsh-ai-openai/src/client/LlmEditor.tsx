@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button, SettingsForm, SettingsValueField } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, SettingsForm, SettingsValueField } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { AI_API_PREFIX, AI_API_ROUTES, type LlmDiscoverPayload } from '@dsh-ai-providers/core'
 import type {} from '@dsh-ai-providers/core/slots'
 import { PROVIDER_ID } from '../ids.ts'

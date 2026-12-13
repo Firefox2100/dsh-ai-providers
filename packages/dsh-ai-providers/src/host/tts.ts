@@ -1,7 +1,7 @@
 import type { RequestGate } from './gate.ts'
 import { observeCall } from './trace/observe.ts'
 import type { Tracer } from './trace/tracer.ts'
-import { AiError, TtsService, type AiProviderRegistry, type CallOptions, type TtsOptions, type TtsResult, type TtsVoice } from '@dsh-ai-providers/core'
+import { AiError, TtsService, type AiProviderRegistry, type CallOptions, type TtsOptions, type TtsPcm, type TtsResult, type TtsVoice } from '@dsh-ai-providers/core'
 
 interface Source {
   selected: () => string
@@ -12,7 +12,7 @@ interface Source {
 
 const NAME_OF_NONE = 'none'
 
-/** What `ctx.textToSpeech` is: a live facade over the selected provider. */
+/** What `ctx.apiTextToSpeech` is: a live facade over the selected provider. */
 export class ConfiguredTts extends TtsService {
   constructor(private readonly source: Source) { super() }
 
@@ -35,6 +35,8 @@ export class ConfiguredTts extends TtsService {
     answer = { ...answer, audio: releasing(answer.audio, release) }
     return answer
   }
+
+  override pcm(): TtsPcm | undefined { return this.current()?.pcm() }
 
   override async voices(options: CallOptions = {}): Promise<TtsVoice[]> {
     const service = this.current()

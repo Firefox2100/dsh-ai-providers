@@ -12,7 +12,7 @@ import { OpenAiConnections } from './OpenAiConnections.tsx'
 import { OpenAiLlm } from './LlmEditor.tsx'
 import { dictionaries, type OpenAiLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.openai': OpenAiLocaleKey
   }

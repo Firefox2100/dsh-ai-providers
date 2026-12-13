@@ -61,4 +61,14 @@ describe('OpenAI-compatible speech', () => {
     const abort = new AbortController(); abort.abort()
     await expect(service.synthesize('x', { signal: abort.signal })).rejects.toMatchObject({ code: 'cancelled' })
   })
+
+  it('describes how it answers in the raw PCM DSH needs, and asks for it', async () => {
+    const { service, settings, seen } = setup()
+    const pcm = service.pcm()
+    expect(pcm).toMatchObject({ sampleRate: 24000, maxCharacters: 4096, location: 'cloud' })
+    await service.synthesize('Hello', pcm.options)
+    expect(seen[0]?.body).toMatchObject({ response_format: 'pcm' })
+    settings['baseUrl'] = 'http://localhost:8081/v1'
+    expect(service.pcm().location).toBe('host-local')
+  })
 })

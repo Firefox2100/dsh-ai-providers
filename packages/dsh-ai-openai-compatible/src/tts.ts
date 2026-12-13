@@ -1,5 +1,5 @@
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials'
-import { AiError, TtsService, httpFailure, readJson, type CallOptions, type TtsOptions, type TtsResult, type TtsVoice } from '@dsh-ai-providers/core'
+import { AiError, TtsService, httpFailure, readJson, type CallOptions, type TtsOptions, type TtsPcm, type TtsResult, type TtsVoice } from '@dsh-ai-providers/core'
 import type { Config } from './config.ts'
 import { connectionHeaders, type OpenAiConnection } from './connection.ts'
 
@@ -40,6 +40,14 @@ export class OpenAiTtsService extends TtsService<OpenAiTtsOptions> {
   }
 
   get model(): string { return this.deps.config.ttsModel.get() }
+
+  /** OpenAI documents `pcm` as 24 kHz signed 16-bit little-endian mono and limits a request's text to 4096 characters. */
+  override pcm(): TtsPcm {
+    let hostname = ''
+    try { hostname = new URL(this.deps.connection().baseUrl).hostname } catch { /* not configured: reported when a request is made */ }
+    const local = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1'
+    return { options: { responseFormat: 'pcm' } as OpenAiTtsOptions, location: local ? 'host-local' : 'cloud', sampleRate: 24000, maxCharacters: 4096 }
+  }
 
   override async voices(options: CallOptions = {}): Promise<TtsVoice[]> {
     const connection = this.deps.connection(); const root = connection.baseUrl

@@ -120,20 +120,20 @@ describe('the decision service on the context', () => {
 describe('the text-to-speech service on the context', () => {
   it('streams through the selected provider and leaves independently', async () => {
     await load('', '', 'fake')
-    expect(ctx.get('textToSpeech')).toBeUndefined()
+    expect(ctx.get('apiTextToSpeech')).toBeUndefined()
     const remove = ctx.aiProviders.register(providerOf('fake', undefined, undefined, new FakeTts()))
-    expect(ctx.textToSpeech).toBeInstanceOf(plugin.ConfiguredTts)
-    const answer = await ctx.textToSpeech.synthesize('hello')
+    expect(ctx.apiTextToSpeech).toBeInstanceOf(plugin.ConfiguredTts)
+    const answer = await ctx.apiTextToSpeech.synthesize('hello')
     expect(await new Response(answer.audio).text()).toBe('hello')
     expect([answer.model, answer.mediaType]).toEqual(['voice-1', 'audio/mpeg'])
     remove()
-    expect(ctx.get('textToSpeech')).toBeUndefined()
+    expect(ctx.get('apiTextToSpeech')).toBeUndefined()
   })
 
   it('rejects empty text at the facade boundary', async () => {
     await load('', '', 'fake')
     ctx.aiProviders.register(providerOf('fake', undefined, undefined, new FakeTts()))
-    await expect(ctx.textToSpeech.synthesize(' ')).rejects.toMatchObject({ code: 'invalid-input' })
+    await expect(ctx.apiTextToSpeech.synthesize(' ')).rejects.toMatchObject({ code: 'invalid-input' })
   })
 })
 

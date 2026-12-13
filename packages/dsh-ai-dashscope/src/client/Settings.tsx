@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Button, SettingsForm, SettingsSecretField, SettingsValueField, type SettingsFieldState } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, SettingsForm, SettingsSecretField, SettingsValueField, type SettingsFieldState } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { AI_API_PREFIX, AI_API_ROUTES, type LlmDiscoverPayload } from '@dsh-ai-providers/core'
 import type { DashScopeLlmModelConfig, DashScopeLlmRouteConfig } from '../config.ts'
 import { PROVIDER_ID } from '../ids.ts'

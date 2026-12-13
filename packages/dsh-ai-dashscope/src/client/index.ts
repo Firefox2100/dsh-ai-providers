@@ -10,7 +10,7 @@ import { Controller } from './controller.ts'
 import { dictionaries, type Key } from './locales.ts'
 import { Connections, EmbeddingSettings, ImageSettings, LlmSettings, RerankSettings, SttSettings, TtsSettings } from './Settings.tsx'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.dashscope': Key
   }

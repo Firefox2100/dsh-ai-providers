@@ -5,7 +5,7 @@ import { defineConfig, type TsdownPlugin, type UserConfig } from 'tsdown'
 import pkg from './package.json' with { type: 'json' }
 
 const ID = pkg.name
-const shared = new Set(['react', 'react/jsx-runtime', '@deepseek-ai/cordis', '@deepseek-ai/dsh-client-store', '@deepseek-ai/dsh-client-ui-slots', '@deepseek-ai/dsh-client-ui-primitives'])
+const shared = new Set(['react', 'react/jsx-runtime', '@deepseek-ai/cordis', '@deepseek-ai/dsh-client-store', '@deepseek-ai/dsh-client-ui-slots/client', '@deepseek-ai/dsh-client-ui-primitives/client'])
 
 function cssModules(): TsdownPlugin {
   const prefix = '\0css-module:'

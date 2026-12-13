@@ -8,7 +8,7 @@ import {
   type SettingsFormScope,
   type SettingsFormShell,
   type SettingsFieldSpec,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { AI_API_PREFIX, AI_API_ROUTES, type CredentialsPayload } from '@dsh-ai-providers/core'
 import type { JinaConnectionConfig } from '../config.ts'
 

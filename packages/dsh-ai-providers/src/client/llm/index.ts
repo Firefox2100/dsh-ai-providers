@@ -10,7 +10,7 @@ import { LlmController } from './controller.ts'
 import { LlmSection } from './LlmSection.tsx'
 import { dictionaries, type LlmLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.llm': LlmLocaleKey
   }

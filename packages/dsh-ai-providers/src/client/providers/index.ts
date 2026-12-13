@@ -9,7 +9,7 @@ import type { FeaturePage } from '../page.tsx'
 import { dictionaries, type ProvidersLocaleKey } from './locales.ts'
 import { ProvidersSection } from './ProvidersSection.tsx'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'ai.providers': ProvidersLocaleKey
   }

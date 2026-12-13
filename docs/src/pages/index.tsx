@@ -9,7 +9,7 @@ const capabilities = [
   ['llm', 'Language models', 'Multiple provider routes coexist through DSH’s model interface.'],
   ['embed', 'Embeddings', 'Selected provider exposed as ctx.embeddings.'],
   ['rerank', 'Reranking', 'Selected provider exposed as ctx.rerankers.'],
-  ['tts', 'Text-to-speech', 'Streaming audio through ctx.textToSpeech.'],
+  ['tts', 'Text-to-speech', 'Streaming audio through ctx.apiTextToSpeech.'],
   ['stt', 'Speech-to-text', 'File and optional live transcription services.'],
   ['image', 'Image generation', 'Generated blobs and optional reference images.'],
   ['decision', 'Decisions', 'Typed answers as probabilities through ctx.decisions.'],

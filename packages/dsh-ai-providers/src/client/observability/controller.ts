@@ -11,7 +11,7 @@ import {
   type SettingsFormScope,
   type SettingsFormShell,
   type SettingsSecretSpec,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { AI_API_PREFIX, AI_API_ROUTES, type CredentialStatus } from '@dsh-ai-providers/core'
 
 export interface ObservabilitySettings {

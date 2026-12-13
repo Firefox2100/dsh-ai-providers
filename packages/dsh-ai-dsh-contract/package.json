@@ -1,0 +1,17 @@
+{
+  "name": "@dsh-ai-providers/dsh-contract",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Type-level check that this repository's speech registrations match DSH's own registries.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "@deepseek-ai/dsh-experimental-speech-to-text": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-text-to-speech": "0.3.0-rc.1",
+    "@types/node": "^22.20.0",
+    "typescript": "^6.0.3"
+  }
+}

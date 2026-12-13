@@ -367,7 +367,7 @@
   "homepage.capability.rerank.name": {"message": "重排"},
   "homepage.capability.rerank.description": {"message": "所选提供方通过 ctx.rerankers 公开。"},
   "homepage.capability.tts.name": {"message": "文本转语音"},
-  "homepage.capability.tts.description": {"message": "通过 ctx.textToSpeech 流式输出音频。"},
+  "homepage.capability.tts.description": {"message": "通过 ctx.apiTextToSpeech 流式输出音频。"},
   "homepage.capability.stt.name": {"message": "语音转文本"},
   "homepage.capability.stt.description": {"message": "提供文件转写与可选的实时转写服务。"},
   "homepage.capability.image.name": {"message": "图像生成"},

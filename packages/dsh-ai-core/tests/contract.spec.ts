@@ -295,8 +295,9 @@ describe('text to speech', () => {
   }
 
   it('is a streaming capability with its own context service name', async () => {
-    expect(SERVICE_NAMES.tts).toBe('textToSpeech')
     const service = new Speech()
+    expect(SERVICE_NAMES.tts).toBe('apiTextToSpeech')
+    expect(service.pcm()).toBeUndefined()
     expect(service.capability).toBe('tts')
     expect(await new Response((await service.synthesize('hello')).audio).text()).toBe('hello')
     expect(providerSlotId('tts', 'openai')).toBe('tts:openai')
