@@ -33,7 +33,7 @@ type ErrorClass<Code> = new (code: Code, message: string, options?: ErrorOptions
  * DSH's classified failure classes are values of its optional packages, so they are read when a registry is present.
  * A specifier held in a variable keeps the host bundle from linking an optional peer.
  */
-async function failureClass<Code>(specifier: string, name: string): Promise<ErrorClass<Code> | undefined> {
+export async function failureClass<Code>(specifier: string, name: string): Promise<ErrorClass<Code> | undefined> {
   try {
     const found = (await import(specifier) as Record<string, unknown>)[name]
     return typeof found === 'function' ? found as ErrorClass<Code> : undefined
@@ -55,6 +55,18 @@ export function synthesisFailureCode(error: AiError): SynthesisFailureCode {
     case 'rejected': return 'service-error'
     default: return 'service-unavailable'
   }
+}
+
+/** A transcription failure as DSH's registry catches it: its own class when installed, otherwise a harness error. */
+export function asSpeechFailure(error: unknown, Failure: ErrorClass<SpeechFailureCode> | undefined): unknown {
+  if (error instanceof AiError && error.code !== 'cancelled' && Failure !== undefined) return new Failure(speechFailureCode(error), error.message, { cause: error })
+  return asHarnessError(error)
+}
+
+/** A synthesis failure as DSH's registry catches it: its own class when installed; cancellation stays the caller's. */
+export function asSynthesisFailure(error: unknown, Failure: ErrorClass<SynthesisFailureCode> | undefined): unknown {
+  if (error instanceof AiError && error.code !== 'cancelled' && Failure !== undefined) return new Failure(synthesisFailureCode(error), error.message, { cause: error })
+  return error
 }
 
 /** Keeps one provider registered in a DSH registry for as long as this plugin's selection names one that can be. */
@@ -94,8 +106,7 @@ function registerSpeechToText(ctx: Context, services: AiServices, registry: AiPr
       const info = { ...offered, languages }
       return speech.register({ info, transcribe: async (input, signal) => {
         try { return await stt.transcribe(input, signal) } catch (error) {
-          if (error instanceof AiError && error.code !== 'cancelled' && Failure !== undefined) throw new Failure(speechFailureCode(error), error.message, { cause: error })
-          throw asHarnessError(error)
+          throw asSpeechFailure(error, Failure)
         }
       } })
     }, speechCtx, 'dsh-ai-providers: DSH speech provider')
@@ -141,8 +152,7 @@ async function* speak(tts: AiServices['tts'], options: object, voice: string | u
       yield part.value
     }
   } catch (error) {
-    if (error instanceof AiError && error.code !== 'cancelled' && Failure !== undefined) throw new Failure(synthesisFailureCode(error), error.message, { cause: error })
-    throw error
+    throw asSynthesisFailure(error, Failure)
   } finally { await reader?.cancel().catch(() => undefined) }
 }
 
