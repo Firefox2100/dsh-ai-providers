@@ -30,7 +30,7 @@
   "devDependencies": {
     "@deepseek-ai/dsh-credentials": "0.3.0-rc.1",
     "@dsh-ai-providers/core": "workspace:0.10.0",
-    "@types/node": "^22.20.0",
+    "@types/node": "^24.19.5",
     "tsdown": "^0.22.2",
     "typescript": "^6.0.3",
     "vitest": "^4.1.8"

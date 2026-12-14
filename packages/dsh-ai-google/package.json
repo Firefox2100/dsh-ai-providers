@@ -40,7 +40,7 @@
   "dependencies": {"@dsh-ai-providers/runtime": "workspace:0.10.0"},
   "devDependencies": {
     "@dsh-ai-providers/testkit": "workspace:0.0.0",
-    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/cordis": "~4.2.0",
     "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-store": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1",
@@ -50,7 +50,7 @@
     "@deepseek-ai/dsh-credentials": "0.3.0-rc.1",
     "@deepseek-ai/dsh-llm": "0.3.0-rc.1",
     "@deepseek-ai/schemastery": "^3.18.5",
-    "@types/node": "^22.20.0",
+    "@types/node": "^24.19.5",
     "@types/react": "~19.3.3",
     "@dsh-ai-providers/core": "workspace:0.10.0",
     "lightningcss": "^1.33.0",

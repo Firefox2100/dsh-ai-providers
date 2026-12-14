@@ -8,9 +8,32 @@ import { execFileSync } from 'node:child_process'
 import { cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { DSH_DEVELOPMENT, DSH_RELEASES } from './dsh-compat.mjs'
+import { DSH_DEVELOPMENT, DSH_ENGINES, DSH_NODE, DSH_RELEASES } from './dsh-compat.mjs'
 
 const root = resolve(import.meta.dirname, '..')
+/**
+ * The pages that promise which DSH release these packages work with. They are prose, so they drift quietly; `check:dsh`
+ * proves each one still carries the ranges `scripts/dsh-compat.mjs` derives instead of letting a release contradict its
+ * own installation instructions.
+ */
+const DOC_PAGES = [
+  'README.md',
+  'README.zh-CN.md',
+  'docs/docs/getting-started/installation.mdx',
+  'docs/i18n/zh-Hans/docusaurus-plugin-content-docs/current/getting-started/installation.mdx',
+]
+async function checkDocs() {
+  const stale = []
+  for (const page of DOC_PAGES) {
+    const text = await readFile(join(root, page), 'utf8')
+    for (const [field, value] of [['engines.dsh', DSH_ENGINES], ['engines.node', DSH_NODE]]) {
+      if (!text.includes(value)) stale.push(`${page} does not state \`${field}\` \`${value}\``)
+    }
+  }
+  if (stale.length > 0) throw new Error(`the documentation is out of date with scripts/dsh-compat.mjs:\n${stale.join('\n')}`)
+}
+await checkDocs()
+
 const requested = process.argv[2]
 if (requested !== undefined && !DSH_RELEASES.includes(requested)) throw new Error(`usage: check-dsh-compat.mjs [${DSH_RELEASES.join(' | ')}]`)
 const versions = requested === undefined ? DSH_RELEASES.filter(release => release !== DSH_DEVELOPMENT) : [requested]

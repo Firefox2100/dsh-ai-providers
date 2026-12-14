@@ -249,8 +249,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -268,7 +268,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-cohere:
     dependencies:
@@ -316,8 +316,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -335,7 +335,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-comfyui:
     dependencies:
@@ -359,8 +359,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       tsdown:
         specifier: ^0.22.2
         version: 0.22.14(typescript@6.0.3)
@@ -369,7 +369,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-core:
     devDependencies:
@@ -383,8 +383,8 @@ importers:
         specifier: 0.3.0-rc.1
         version: 0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)(@deepseek-ai/dsh-error@0.3.0-rc.1(@deepseek-ai/cordis@4.2.0))
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       tsdown:
         specifier: ^0.22.2
         version: 0.22.14(typescript@6.0.3)
@@ -393,7 +393,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-dashscope:
     dependencies:
@@ -441,8 +441,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -460,7 +460,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-dsh-contract:
     devDependencies:
@@ -471,8 +471,8 @@ importers:
         specifier: 0.3.0-rc.1
         version: 0.3.0-rc.1(91218a5be2dcfdbe539640cfd50772bd)
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -499,8 +499,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       tsdown:
         specifier: ^0.22.2
         version: 0.22.14(typescript@6.0.3)
@@ -509,7 +509,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-google:
     dependencies:
@@ -554,8 +554,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -573,7 +573,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-jina:
     dependencies:
@@ -618,8 +618,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -637,7 +637,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-jina-cohere:
     devDependencies:
@@ -648,8 +648,8 @@ importers:
         specifier: workspace:0.10.0
         version: link:../dsh-ai-core
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       tsdown:
         specifier: ^0.22.2
         version: 0.22.14(typescript@6.0.3)
@@ -658,7 +658,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-localai:
     dependencies:
@@ -706,8 +706,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -725,7 +725,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-ollama:
     dependencies:
@@ -770,8 +770,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -789,7 +789,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-openai:
     dependencies:
@@ -837,8 +837,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -856,7 +856,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-openai-compatible:
     dependencies:
@@ -880,8 +880,8 @@ importers:
         specifier: workspace:0.10.0
         version: link:../dsh-ai-core
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       tsdown:
         specifier: ^0.22.2
         version: 0.22.14(typescript@6.0.3)
@@ -890,7 +890,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-providers:
     dependencies:
@@ -944,8 +944,8 @@ importers:
         specifier: 3.20.0
         version: 3.20.0
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -963,19 +963,19 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-systemone:
     devDependencies:
       '@deepseek-ai/dsh-credentials':
         specifier: 0.3.0-rc.1
-        version: 0.3.0-rc.1
+        version: 0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)(@deepseek-ai/dsh-launch-environment@0.3.0-rc.1(@deepseek-ai/cordis@4.2.0))
       '@dsh-ai-providers/core':
         specifier: workspace:0.10.0
         version: link:../dsh-ai-core
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       tsdown:
         specifier: ^0.22.2
         version: 0.22.14(typescript@6.0.3)
@@ -984,7 +984,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-testkit:
     devDependencies:
@@ -995,14 +995,14 @@ importers:
         specifier: workspace:0.10.0
         version: link:../dsh-ai-providers
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   packages/dsh-ai-typesafe:
     dependencies:
@@ -1047,8 +1047,8 @@ importers:
         specifier: workspace:0.0.0
         version: link:../dsh-ai-testkit
       '@types/node':
-        specifier: ^22.20.0
-        version: 22.20.8
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -1066,7 +1066,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: ^4.1.8
-        version: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+        version: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
 packages:
 
@@ -3437,6 +3437,9 @@ packages:
 
   '@types/node@22.20.8':
     resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
   '@types/prismjs@1.26.6':
     resolution: {integrity: sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==}
@@ -7177,6 +7180,9 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
   unicode-canonical-property-names-ecmascript@2.0.1:
     resolution: {integrity: sha512-dA8WbNeb2a6oQzAQ55YlT5vQAWGV9WXOsi3SskE3bcCdM0P4SDd+24zS/OCacdRq5BkdsRj9q3Pg6YyQoxIGqg==}
     engines: {node: '>=4'}
@@ -8884,10 +8890,6 @@ snapshots:
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@deepseek-ai/dsh-error'
-
-  '@deepseek-ai/dsh-credentials@0.3.0-rc.1':
-    dependencies:
-      '@deepseek-ai/dsh-brand': 0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)
 
   '@deepseek-ai/dsh-credentials@0.3.0-rc.1(@deepseek-ai/cordis@4.2.0)(@deepseek-ai/dsh-launch-environment@0.3.0-rc.1(@deepseek-ai/cordis@4.2.0))':
     dependencies:
@@ -10984,6 +10986,10 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
+  '@types/node@24.19.5':
+    dependencies:
+      undici-types: 7.24.6
+
   '@types/prismjs@1.26.6': {}
 
   '@types/qs@6.15.1': {}
@@ -11068,7 +11074,7 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -11079,13 +11085,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.1
 
-  '@vitest/mocker@4.1.12(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))':
+  '@vitest/mocker@4.1.12(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -15152,6 +15158,8 @@ snapshots:
 
   undici-types@6.21.0: {}
 
+  undici-types@7.24.6: {}
+
   unicode-canonical-property-names-ecmascript@2.0.1: {}
 
   unicode-emoji-modifier-base@1.0.0: {}
@@ -15277,7 +15285,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1):
+  vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -15285,17 +15293,17 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 24.19.5
       fsevents: 2.3.3
       jiti: 1.21.7
       napi-windows-process-start-time: 0.1.0
       terser: 5.51.4
       yaml: 2.9.1
 
-  vitest@4.1.12(@types/node@22.20.8)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)):
+  vitest@4.1.12(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/mocker': 4.1.12(vite@8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -15312,10 +15320,10 @@ snapshots:
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.1
-      vite: 8.4.2(@types/node@22.20.8)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.2(@types/node@24.19.5)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 24.19.5
       '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)
     transitivePeerDependencies:
       - msw

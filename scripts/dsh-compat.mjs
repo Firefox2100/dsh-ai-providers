@@ -17,3 +17,8 @@ export const DSH_PACKAGE_PEERS = DSH_COMPATIBILITY.map(({ packages }) => package
 
 /** `engines.dsh` of the plugin packages: each supported patch tuple, stopping before the next patch. */
 export const DSH_ENGINES = DSH_COMPATIBILITY.map(({ engines }) => engines).join(' || ')
+/**
+ * Node.js floor of the supported DSH line. DSH 0.3 requires Node 24.22 or newer and accepts the next LTS line; the
+ * workspace develops, tests and publishes on the same floor, so this value feeds every manifest and the docs.
+ */
+export const DSH_NODE = '^24.22.3 || >=26.13.1'

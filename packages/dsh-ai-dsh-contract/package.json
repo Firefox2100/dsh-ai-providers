@@ -11,7 +11,7 @@
   "devDependencies": {
     "@deepseek-ai/dsh-experimental-speech-to-text": "0.3.0-rc.1",
     "@deepseek-ai/dsh-text-to-speech": "0.3.0-rc.1",
-    "@types/node": "^22.20.0",
+    "@types/node": "^24.19.5",
     "typescript": "^6.0.3"
   }
 }

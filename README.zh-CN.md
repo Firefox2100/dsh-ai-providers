@@ -96,7 +96,7 @@ DSH AI Providers 面向需要接入多种 AI 能力的插件。用户只需配�
 
 ## 安装
 
-DSH AI Providers 需要 Node.js 22 或更高版本，目前支持 DSH `>=0.2.2-rc.1 <0.2.3`。
+DSH AI Providers 需要 Node.js `^24.22.3 || >=26.13.1`，目前支持 DSH `>=0.3.0-rc.1 <0.3.1`。
 
 将完整安装包加入需要使用它的 DSH 配置档案：
 
@@ -118,7 +118,7 @@ dsh plugin --profile <profile> add @dsh-ai-providers/all
 
 ## 开发
 
-需要 Node.js 22 或更高版本，以及 pnpm。
+需要 Node.js `^24.22.3 || >=26.13.1`，以及 pnpm。
 
 ```bash
 pnpm install

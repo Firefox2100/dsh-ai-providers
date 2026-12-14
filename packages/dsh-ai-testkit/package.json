@@ -12,14 +12,14 @@
   },
   "license": "GPL-3.0-only",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/cordis": "~4.2.0",
     "@dsh-ai-providers/runtime": "workspace:0.10.0",
     "vitest": "^4.1.8"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/cordis": "~4.2.0",
     "@dsh-ai-providers/runtime": "workspace:0.10.0",
-    "@types/node": "^22.20.0",
+    "@types/node": "^24.19.5",
     "typescript": "^6.0.3",
     "vitest": "^4.1.8"
   }

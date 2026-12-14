@@ -98,7 +98,7 @@ See the individual provider guides for configuration and supported features:
 
 ## Installation
 
-DSH AI Providers requires Node.js 22 or later and currently targets DSH `>=0.2.2-rc.1 <0.2.3`.
+DSH AI Providers requires Node.js `^24.22.3 || >=26.13.1` and currently targets DSH `>=0.3.0-rc.1 <0.3.1`.
 
 Install the bundle into a DSH profile:
 
@@ -120,7 +120,7 @@ Start with [Using services](https://firefox2100.github.io/dsh-ai-providers/docs/
 
 ## Development
 
-Requires Node.js 22 or later and pnpm.
+Requires Node.js `^24.22.3 || >=26.13.1` and pnpm.
 
 ```bash
 pnpm install

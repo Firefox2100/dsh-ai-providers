@@ -1,17 +1,21 @@
 import type { Context } from '@deepseek-ai/cordis'
 // Type-only: declares `ctx.remote` on the Client Context.
 import type {} from '@deepseek-ai/dsh-api-remotes'
+import type { ApiRemoteForwardedEvent } from '@deepseek-ai/dsh-api-remotes/types'
 
 /**
  * The forwarded host events these pages care about: a settings document changed (the plugin's own configuration), DSH's
- * model routes changed, or a stored credential changed. All are on DSH's forwarded allowlist.
+ * model routes changed, or a stored credential changed. `satisfies` ties the list to DSH's forwarded allowlist, so an
+ * event DSH renames or drops fails `typecheck` instead of silently never firing.
  */
-export type PageEvent =
-  | 'settings/document-updated'
-  | 'llm/adapters-updated'
-  | 'llm/models-updated'
-  | 'credentials/record-updated'
-  | 'credentials/reference-updated'
+const PAGE_EVENTS = [
+  'settings/document-updated',
+  'llm/adapters-updated',
+  'llm/models-updated',
+  'credentials/record-updated',
+  'credentials/reference-updated',
+] as const satisfies readonly ApiRemoteForwardedEvent[]
+export type PageEvent = (typeof PAGE_EVENTS)[number]
 
 /**
  * What this file needs of `ctx.remote`. `$on`'s own signature narrows the event name through the declaring packages'
